@@ -14,8 +14,6 @@ export interface IotAdapterConfig {
     amazonAlexa: boolean;
     amazonCustom: boolean;
     amazonAlexaV3: boolean;
-    amazonAlexaBlood: string;
-    amazonAlexaBloodShortAnswer: boolean;
     googleHome: boolean;
     yandexAlisa: boolean;
     pingTimeout?: string | number;

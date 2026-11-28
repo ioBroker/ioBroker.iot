@@ -264,8 +264,6 @@
     "replaces": "",
     "amazonAlexa": false,
     "amazonAlexaV3": true,
-    "amazonAlexaBlood": "",
-    "amazonAlexaBloodShortAnswer": false,
     "googleHome": false,
     "yandexAlisa": false,
     "allowedServices": "",
