@@ -215,6 +215,11 @@
         "js-controller": ">=6.0.11"
       }
     ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.6.17"
+      }
+    ],
     "preserveSettings": "smartName",
     "eraseOnUpload": true,
     "blockly": true,

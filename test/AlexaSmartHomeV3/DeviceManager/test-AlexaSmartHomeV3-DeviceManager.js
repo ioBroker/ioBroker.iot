@@ -38,7 +38,7 @@ describe('AlexaSmartHomeV3 - DeviceManager', function () {
 
     describe('sends ChangeReport...', async function () {
         it('on voice interaction', async function () {
-            process.env.TESTS_EXECUTION = 'true';
+            AdapterProvider.testsExecution = true;
             // set dimmer power to ON
             deviceManager.endpoints[0].controls[0].allCapabilities[0].properties[0].currentValue = true;
 

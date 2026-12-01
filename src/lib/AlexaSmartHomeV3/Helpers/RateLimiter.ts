@@ -1,6 +1,7 @@
 import path from 'node:path';
 import HourlyDeviceRateLimitExceeded from '../Exceptions/HourlyDeviceRateLimitExceeded';
 import OverallDailyRateLimitExceeded from '../Exceptions/OverallDailyRateLimitExceeded';
+import AdapterProvider from './AdapterProvider';
 import FileHelper from './FileHelper';
 import * as Utils from './Utils';
 import type { AlexaV3EndpointID } from '../types';
@@ -21,7 +22,7 @@ export default class RateLimiter {
 
     static async init(): Promise<void> {
         try {
-            if (process.env.TESTS_EXECUTION) {
+            if (AdapterProvider.testsExecution) {
                 await FileHelper.createFolder(FileHelper.absolutePath(this.USAGE_STORAGE_FOLDER));
                 const raw = await FileHelper.read(this.storageFileName);
                 this.usage = new Map(JSON.parse(raw));
@@ -39,7 +40,7 @@ export default class RateLimiter {
     }
 
     static async store(): Promise<void> {
-        if (process.env.TESTS_EXECUTION) {
+        if (AdapterProvider.testsExecution) {
             try {
                 await FileHelper.write(this.storageFileName, JSON.stringify(Array.from(this.usage.entries())));
             } catch {

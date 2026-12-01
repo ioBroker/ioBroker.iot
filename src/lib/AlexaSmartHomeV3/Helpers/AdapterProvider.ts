@@ -2,6 +2,8 @@ import type IotAdapter from '../../../main';
 
 export default class AdapterProvider {
     static adapterInstance: IotAdapter;
+    /** Set by the unit tests: state changes are published without a valid subscription and the usage is stored in a file */
+    static testsExecution = false;
 
     static init(adapter: IotAdapter): void {
         AdapterProvider.adapterInstance = adapter;
