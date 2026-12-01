@@ -419,6 +419,7 @@ setState('iot.0.app.message', JSON.stringify({
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) Removed unused blood sugar settings from the configuration (#759)
+- (@GermanBluefox) Custom skill: the intent queryIntentFillWords does not add "Fill Words" to the recognized words anymore (#675)
 
 ### 7.1.9 (2026-11-21)
 - (@GermanBluefox) Alexa V3: discovery size limit is now checked against the compressed size, so large installations are no longer truncated (#1294)
