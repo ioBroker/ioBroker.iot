@@ -2914,35 +2914,37 @@ export default class GoogleHome {
                         return;
                     }
 
+                    // execute.params is shared by all devices of the command, so it must not be changed
+                    let params = execute.params;
                     if (
-                        (typeof execute.params === 'undefined' ||
+                        (typeof params === 'undefined' ||
                             execute.command === 'action.devices.commands.ActivateScene') &&
                         execute.command
                     ) {
                         const cmd = execute.command.split('.').pop()!;
-                        execute.params = {};
-                        execute.params[cmd] = !execute.params.deactivate;
+                        // e.g. {ActivateScene: false} for "deactivate"
+                        params = { [cmd]: !params?.deactivate };
                     }
 
-                    Object.keys(execute.params).forEach(param => {
+                    Object.keys(params).forEach(param => {
                         const paths: { path: string; val: ioBroker.StateValue }[] = [];
-                        const paramValue = execute.params[param];
+                        const paramValue = params[param];
                         if (paramValue && typeof paramValue === 'object') {
                             Object.keys(paramValue).forEach(subElement => {
                                 if (subElement === 'spectrumRGB' && attrs.set_color_R) {
-                                    const rgb = parseInt(String(execute.params.color?.spectrumRGB)) || 0;
+                                    const rgb = parseInt(String(params.color?.spectrumRGB)) || 0;
                                     paths.push({ path: 'color_R', val: (rgb & 0xff0000) >> 16 });
                                     paths.push({ path: 'color_G', val: (rgb & 0x00ff00) >> 8 });
                                     paths.push({ path: 'color_B', val: rgb & 0x0000ff });
                                 } else if (subElement === 'spectrumRGB' && attrs.set_color_hue) {
-                                    const rgb = parseInt(String(execute.params.color?.spectrumRGB)) || 0;
+                                    const rgb = parseInt(String(params.color?.spectrumRGB)) || 0;
                                     // h and s in 0..1, converted later into the range of the states.
                                     // The brightness stays: Google sets it with its own command.
                                     const { h, s } = rgbToHsv(rgb);
                                     paths.push({ path: 'color_hue', val: h });
                                     paths.push({ path: 'color_saturation', val: s });
                                 } else if (subElement === 'spectrumRGB') {
-                                    const rgb = parseInt(String(execute.params.color?.spectrumRGB)) || 0;
+                                    const rgb = parseInt(String(params.color?.spectrumRGB)) || 0;
                                     paths.push({
                                         path: 'color_spectrumRGB',
                                         val: `#${`000000${rgb.toString(16)}`.slice(-6)}`,
@@ -2962,7 +2964,7 @@ export default class GoogleHome {
                             }
                         }
 
-                        const googleVal = param === 'color' ? toGoogleColor(execute.params.color) : paramValue;
+                        const googleVal = param === 'color' ? toGoogleColor(params.color) : paramValue;
                         paths.forEach(element => {
                             const targetSetId = attrs[`set_${element.path}`];
                             if (!targetSetId) {
