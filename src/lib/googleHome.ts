@@ -12,6 +12,8 @@ const RETRY_UNKNOWN_DEVICES_INTERVAL = 10 * 60000; // 10 minutes
 interface TraitDefinition {
     command: string;
     getter?: string;
+    /** The trait has no state at Google (e.g. Scene), so nothing may be reported for it */
+    noState?: boolean;
     defaultAttributes: string;
 }
 
@@ -84,6 +86,7 @@ const traitEnum: Record<string, TraitDefinition> = {
     },
     'action.devices.traits.CameraStream': {
         command: 'cameraStream',
+        noState: true,
         defaultAttributes: `{
             "cameraStreamSupportedProtocols": [
               "hls",
@@ -285,6 +288,7 @@ const traitEnum: Record<string, TraitDefinition> = {
     },
     'action.devices.traits.Reboot': {
         command: 'reboot',
+        noState: true,
         defaultAttributes: '{}',
     },
     'action.devices.traits.RunCycle': {
@@ -293,6 +297,7 @@ const traitEnum: Record<string, TraitDefinition> = {
     },
     'action.devices.traits.Scene': {
         command: 'ActivateScene',
+        noState: true,
         defaultAttributes: `{
             "sceneReversible": true
           }`,
@@ -781,6 +786,17 @@ function toGoogleColor(color: GHColor | undefined): GHQueryColor | undefined {
     }
     const temperatureK = color?.temperature ?? color?.temperatureK;
     return temperatureK !== undefined ? { temperatureK } : undefined;
+}
+
+/** Remembers in customData, which state the trait writes and from which state its value for Google is read */
+function addTraitStates(customData: Record<string, string | undefined>, trait: TraitDefinition, id: string): void {
+    if (trait.command) {
+        customData[`set_${trait.command}`] = id;
+    }
+    // a trait without state (e.g. Scene) is not reported, otherwise Google rejects the whole report
+    if (!trait.noState) {
+        customData[`get_${trait.getter || trait.command}`] = id;
+    }
 }
 
 /** IDs of all states, from which the state of the device for Google is read */
@@ -2037,16 +2053,7 @@ export default class GoogleHome {
             result[id].id = id;
             result[id].otherDeviceIds = [{ deviceId: id }];
             if (snObj?.ghTraits && snObj.ghTraits.length > 0 && snObj.ghTraits[0] && traitEnum[snObj.ghTraits[0]]) {
-                const command = traitEnum[snObj.ghTraits[0]].command;
-                const getter = traitEnum[snObj.ghTraits[0]].getter;
-                if (command) {
-                    result[id].customData[`set_${command}`] = id;
-                }
-                if (getter) {
-                    result[id].customData[`get_${getter}`] = id;
-                } else {
-                    result[id].customData[`get_${command}`] = id;
-                }
+                addTraitStates(result[id].customData, traitEnum[snObj.ghTraits[0]], id);
 
                 Object.keys(traitEnum).forEach(trait => {
                     try {
@@ -2094,16 +2101,7 @@ export default class GoogleHome {
                     result[orgId].conv2GH = { ...result[orgId].conv2GH, ...result[id].conv2GH };
                     result[orgId].conv2iob = { ...result[orgId].conv2iob, ...result[id].conv2iob };
 
-                    const command = traitEnum[snObj.ghTraits[0]].command;
-                    const getter = traitEnum[snObj.ghTraits[0]].getter;
-                    if (command) {
-                        result[orgId].customData[`set_${command}`] = id;
-                    }
-                    if (getter) {
-                        result[orgId].customData[`get_${getter}`] = id;
-                    } else {
-                        result[orgId].customData[`get_${command}`] = id;
-                    }
+                    addTraitStates(result[orgId].customData, traitEnum[snObj.ghTraits[0]], id);
                     this.adapter.log.debug(`[GHOME] ${JSON.stringify(result[orgId])}`);
                     result[id].merged = true;
                 }
