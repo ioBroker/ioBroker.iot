@@ -12,13 +12,11 @@ import {
     IconButton,
     Snackbar,
     Chip,
-    FormControlLabel,
-    Checkbox,
 } from '@mui/material';
 
 import { MdRefresh as IconRefresh, MdClose as IconClose, MdAdd as IconAdd } from 'react-icons/md';
 
-import { Utils, I18n, DialogSelectID, IconCopy, type AdminConnection, type IobTheme } from '@iobroker/gui-components';
+import { Utils, I18n, IconCopy, type AdminConnection, type IobTheme } from '@iobroker/gui-components';
 import type { IotAdapterConfig } from '../types';
 
 const styles: Record<string, React.CSSProperties> = {
@@ -91,7 +89,6 @@ interface ServicesProps {
 interface ServicesState {
     running: boolean;
     toast: string;
-    showSelectId: boolean;
     text2commandList: string[];
     nightscoutList: string[];
     addValue: string;
@@ -106,7 +103,6 @@ export default class Services extends Component<ServicesProps, ServicesState> {
         this.state = {
             running: false,
             toast: '',
-            showSelectId: false,
             text2commandList: [],
             nightscoutList: [],
             addValue: '',
@@ -247,27 +243,6 @@ export default class Services extends Component<ServicesProps, ServicesState> {
         const email = this.props.native.login.replace(/[^\w\d-_]/g, '_');
         const secret = this.props.native.nightscoutPass;
         return email + (secret ? `-${secret}` : '');
-    }
-
-    getSelectIdDialog(attr: string): React.JSX.Element | null {
-        if (this.state.showSelectId) {
-            return (
-                <DialogSelectID
-                    theme={this.props.theme}
-                    key="dialogSelectID3"
-                    imagePrefix="../.."
-                    socket={this.props.socket}
-                    selected={(this.props.native as unknown as Record<string, string>)[attr]}
-                    types={['state']}
-                    onClose={() => this.setState({ showSelectId: false })}
-                    onOk={selected => {
-                        this.setState({ showSelectId: false });
-                        this.props.onChange(attr, selected);
-                    }}
-                />
-            );
-        }
-        return null;
     }
 
     renderChips(label: string, attr: string): React.JSX.Element {
@@ -498,41 +473,7 @@ export default class Services extends Component<ServicesProps, ServicesState> {
                 ) : null}
                 <br />
                 <br />
-                <div style={styles.controlElement}>
-                    <TextField
-                        variant="standard"
-                        label={I18n.t('Read blood sugar from')}
-                        style={{ ...styles.input, ...styles.controlElement }}
-                        value={this.props.native.amazonAlexaBlood || ''}
-                        type="text"
-                        onChange={e => this.props.onChange('amazonAlexaBlood', e.target.value)}
-                        margin="normal"
-                    />
-                    <Fab
-                        size="small"
-                        color="secondary"
-                        onClick={() => this.setState({ showSelectId: true })}
-                        aria-label="Add"
-                        style={{ marginLeft: 5, marginTop: 10 }}
-                    >
-                        <IconAdd />
-                    </Fab>
-                    <FormControlLabel
-                        style={styles.controlElement}
-                        control={
-                            <Checkbox
-                                style={{ paddingLeft: 30 }}
-                                checked={this.props.native.amazonAlexaBloodShortAnswer || false}
-                                onChange={e => this.props.onChange('amazonAlexaBloodShortAnswer', e.target.checked)}
-                                color="primary"
-                            />
-                        }
-                        label={I18n.t('Short answer for blood sugar')}
-                    />
-                </div>
-                <br />
                 {this.renderToast()}
-                {this.getSelectIdDialog('amazonAlexaBlood')}
             </form>
         );
     }
