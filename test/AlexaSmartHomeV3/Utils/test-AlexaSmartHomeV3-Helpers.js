@@ -285,7 +285,7 @@ describe('AlexaSmartHomeV3 - Helpers', function () {
             this.timeout(4000);
             RateLimiter.usage.clear();
             // In production, we do not store the usage data in the file
-            process.env.TESTS_EXECUTION = 'true';
+            AdapterProvider.testsExecution = true;
 
             assert.equal(RateLimiter.usage.size, 0);
             let value1 = Utils.currentHour().toISOString();

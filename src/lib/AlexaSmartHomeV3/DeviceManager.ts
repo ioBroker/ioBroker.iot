@@ -468,7 +468,7 @@ export default class DeviceManager {
                                     if (JSON.stringify(device.lastReportedState) !== JSON.stringify(deviceState)) {
                                         device.lastReportedState = deviceState;
                                         // fire state change report to Alexa
-                                        if (this.validTill > Date.now() || process.env.TESTS_EXECUTION) {
+                                        if (this.validTill > Date.now() || AdapterProvider.testsExecution) {
                                             this.publishStateChange(stateChange);
                                         }
                                         await this.informAboutStatesChange();
@@ -542,7 +542,7 @@ export default class DeviceManager {
                             await this.informAboutStatesChange();
 
                             // fire state change report to Alexa
-                            if (this.validTill > Date.now() || process.env.TESTS_EXECUTION) {
+                            if (this.validTill > Date.now() || AdapterProvider.testsExecution) {
                                 await this.executeWithinRateLimits(
                                     device.id,
                                     () => {
