@@ -5,15 +5,15 @@
     "news": {
       "7.1.11": {
         "en": "A license that has ended is not reported as \"about to expire\" anymore, but as expired",
-        "de": "Eine abgelaufene Lizenz wird nicht mehr als „bald ablaufen“, sondern als abgelaufen",
-        "ru": "Срок действия лицензии, срок действия которой истек, теперь считается не «истекающим», а истекшим",
-        "pt": "Uma licença que terminou não é mais “prestes a expirar”, mas sim expirada",
+        "de": "Eine abgelaufene Lizenz wird nicht mehr als „läuft bald ab“, sondern als abgelaufen gemeldet",
+        "ru": "Истёкшая лицензия больше не отображается как «скоро истекает», а как истёкшая",
+        "pt": "Uma licença que terminou já não é indicada como «prestes a expirar», mas como expirada",
         "nl": "Een licentie die is afgelopen, wordt niet meer als „bijna verlopen” gerapporteerd, maar als verlopen",
         "fr": "Une licence expirée n'est plus signalée comme « sur le point d'expirer », mais comme expirée",
         "it": "Una licenza scaduta non viene più indicata come «in scadenza», ma scaduta",
         "es": "Una licencia caducada ya no aparece como «a punto de caducar», sino como caducada",
         "pl": "Licencja, która wygasła, nie jest już zgłaszana jako „wkrótce wygaśnie”, ale jako wygasła",
-        "uk": "Ліцензія, яка закінчилася, більше не повідомляється як «ось-ось закінчується», а як термін дії закінчився",
+        "uk": "Ліцензія, що закінчилася, більше не позначається як «скоро закінчується», а як закінчена",
         "zh-cn": "已过期的许可证不会再报告为 “即将到期”，而是报告为已过期"
       },
       "7.1.10": {
