@@ -349,6 +349,38 @@
           },
           "regex": [],
           "limit": 1
+        },
+        {
+          "category": "expired",
+          "name": {
+            "en": "IoT or Remote subscription has expired.",
+            "de": "IoT- oder Remote-Abonnement ist abgelaufen.",
+            "ru": "Подписка IoT или Remote истекла.",
+            "pt": "A subscrição IoT ou Remote expirou.",
+            "nl": "IoT- of Remote-abonnement is verlopen.",
+            "fr": "L'abonnement IoT ou Remote a expiré.",
+            "it": "L'abbonamento IoT o Remote è scaduto.",
+            "es": "La suscripción IoT o Remote ha expirado.",
+            "pl": "Subskrypcja IoT lub Remote wygasła.",
+            "uk": "Підписка IoT або Remote закінчилася.",
+            "zh-cn": "IoT 或 Remote 订阅已过期。"
+          },
+          "severity": "notify",
+          "description": {
+            "en": "Your IoT or Remote subscription has expired. Please renew it to use the cloud services again.",
+            "de": "Ihr IoT- oder Remote-Abonnement ist abgelaufen. Bitte erneuern Sie es, um die Cloud-Dienste wieder nutzen zu können.",
+            "ru": "Ваша подписка IoT или Remote истекла. Пожалуйста, продлите её, чтобы снова пользоваться облачными сервисами.",
+            "pt": "A sua subscrição IoT ou Remote expirou. Por favor, renove-a para voltar a utilizar os serviços na nuvem.",
+            "nl": "Uw IoT- of Remote-abonnement is verlopen. Vernieuw het om de clouddiensten weer te gebruiken.",
+            "fr": "Votre abonnement IoT ou Remote a expiré. Veuillez le renouveler pour utiliser à nouveau les services cloud.",
+            "it": "Il tuo abbonamento IoT o Remote è scaduto. Si prega di rinnovarlo per utilizzare di nuovo i servizi cloud.",
+            "es": "Su suscripción IoT o Remote ha expirado. Por favor, renuévela para volver a utilizar los servicios en la nube.",
+            "pl": "Twoja subskrypcja IoT lub Remote wygasła. Proszę odnowić ją, aby ponownie korzystać z usług w chmurze.",
+            "uk": "Ваша підписка IoT або Remote закінчилася. Будь ласка, поновіть її, щоб знову користуватися хмарними сервісами.",
+            "zh-cn": "您的 IoT 或 Remote 订阅已过期。请续订以再次使用云服务。"
+          },
+          "regex": [],
+          "limit": 1
         }
       ]
     }

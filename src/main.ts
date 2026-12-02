@@ -17,6 +17,7 @@ import { buildMessageFromNotification } from './lib/notifications';
 import { AppNotifications } from './lib/appNotifications';
 import type { IotAdapterConfig } from './lib/types';
 import { MAX_IOT_MESSAGE_LENGTH, packMessage } from './lib/iotMessage';
+import { licenseNotice } from './lib/licenseNotice';
 
 const NONE = '___none___';
 const IOT_KEEPALIVE_SEC = 60;
@@ -1307,17 +1308,23 @@ class IotAdapter extends Adapter {
                     this.log.debug('You do not have any licenses.');
                     this.validTill = '--';
                 } else {
-                    // If license expires in less than 7 days, show warning every time adapter starts
+                    // Shown at every start of the adapter: shortly before the end, and after it as long
+                    // as iobroker.pro still reports it (a month - later it answers as for no license)
                     const validTillDate = new Date(data.validTill);
-                    const now = new Date();
-                    const diff = validTillDate.getTime() - now.getTime();
-                    const days = Math.ceil(diff / (1000 * 3600 * 24));
-                    if (days <= 7 && !this.alertReported) {
+                    const notice = licenseNotice(validTillDate);
+                    if (notice && !this.alertReported) {
                         this.alertReported = true;
-                        await this.registerNotification('iot', 'subscription', validTillDate.toLocaleString());
-                        this.log.warn(
-                            `Your ioBroker IoT license will expire in ${days} day(s) on ${validTillDate.toDateString()}. Please renew your license to continue using all features without interruption.`,
-                        );
+                        if (notice.kind === 'expiring') {
+                            await this.registerNotification('iot', 'subscription', validTillDate.toLocaleString());
+                            this.log.warn(
+                                `Your ioBroker IoT license will expire in ${notice.days} day(s) on ${validTillDate.toDateString()}. Please renew your license to continue using all features without interruption.`,
+                            );
+                        } else {
+                            await this.registerNotification('iot', 'expired', validTillDate.toLocaleString());
+                            this.log.warn(
+                                `Your ioBroker IoT license expired on ${validTillDate.toDateString()}. Please renew your license to use all features again.`,
+                            );
+                        }
                     }
                 }
                 await this.setStateAsync('info.validTill', this.validTill, true);
