@@ -417,7 +417,7 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 7.1.10 (2026-12-02)
 - (@GermanBluefox) Removed unused blood sugar settings from the configuration (#759)
 - (@GermanBluefox) Custom skill: the intent queryIntentFillWords does not add "Fill Words" to the recognized words anymore (#675)
 - (@GermanBluefox) [GHOME] Scenes (and reboot and camera stream) are not included in the state report anymore, so Google does not reject the whole report with INVALID_ARGUMENT (#1308)
@@ -452,13 +452,6 @@ setState('iot.0.app.message', JSON.stringify({
 - (@jtolksdo) Alexa V3: "down" without an amount lowers a slider instead of raising it
 - (@jtolksdo) Alexa V3: all names of a comma-separated smart name get the new value of a state
 - (@GermanBluefox) Alexa V3: several RangeControllers in one device (e.g. a blind and a slider) are discovered and controlled separately
-
-### 7.1.5 (2026-10-14)
-- (@GermanBluefox) Alexa V3: a request that fails with an exception is answered with INTERNAL_ERROR instead of "Service is disabled", and the error is logged
-- (@Gehli23) Fixed detection of thermostats in Alexa V3 with type-detector 6 (`requiredOneOf` states)
-- (@GermanBluefox) Alexa V3: removed, renamed and new devices are reported to Alexa without a new discovery, but it is not yet active in the cloud
-- (@GermanBluefox) Alexa V3: error answers carry the correlation token and endpoint of the request, and a device that is gone is reported as NO_SUCH_ENDPOINT
-- (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
