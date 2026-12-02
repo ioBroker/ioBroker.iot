@@ -310,5 +310,33 @@ describe('GoogleHome', function () {
             await execute(googleHome, 'lamp', 'action.devices.commands.BrightnessAbsolute', { brightness: 50 });
             assert.strictEqual(adapter.states['zigbee.0.lamp.brightness'].val, 100);
         });
+
+        it('the activation and deactivation of scenes for all devices of the command', async function () {
+            const { adapter, googleHome } = createGoogleHome(
+                {
+                    'scene.0.morning': { common: { type: 'boolean' }, val: false },
+                    'scene.0.evening': { common: { type: 'boolean' }, val: false },
+                },
+                [
+                    device('morning', { set_ActivateScene: 'scene.0.morning' }),
+                    device('evening', { set_ActivateScene: 'scene.0.evening' }),
+                ],
+            );
+            const command = deactivate =>
+                googleHome.execute('request', [
+                    {
+                        devices: [{ id: 'morning' }, { id: 'evening' }],
+                        execution: [{ command: 'action.devices.commands.ActivateScene', params: { deactivate } }],
+                    },
+                ]);
+
+            await command(false);
+            assert.strictEqual(adapter.states['scene.0.morning'].val, true);
+            assert.strictEqual(adapter.states['scene.0.evening'].val, true);
+
+            await command(true);
+            assert.strictEqual(adapter.states['scene.0.morning'].val, false);
+            assert.strictEqual(adapter.states['scene.0.evening'].val, false);
+        });
     });
 });
