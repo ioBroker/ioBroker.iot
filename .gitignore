@@ -17,6 +17,7 @@ nbproject
 .vscode
 /iobroker.iot-*.tgz
 .__mf__temp
+/src-rules/.mf
 
 #ignore .commitinfo created by ioBroker release script
 .commitinfo
