@@ -7,4 +7,8 @@ export default class TemperatureSensor extends Base {
         super();
         this._properties = [new Properties.Temperature(opts)];
     }
+
+    get controllable(): boolean {
+        return false;
+    }
 }

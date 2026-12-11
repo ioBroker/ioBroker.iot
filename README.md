@@ -420,6 +420,7 @@ setState('iot.0.app.message', JSON.stringify({
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 - (@GermanBluefox) Updated packages
+- (@GermanBluefox) admin shows which states Alexa, Google Home and Alice use (message `getStateUsages`)
 
 ### 7.1.11 (2026-12-02)
 - (@GermanBluefox) A license that has ended is not reported as "about to expire" anymore, but as expired

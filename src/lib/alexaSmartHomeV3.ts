@@ -6,6 +6,7 @@ import IotProxy from './AlexaSmartHomeV3/Helpers/IotProxy';
 import RateLimiter from './AlexaSmartHomeV3/Helpers/RateLimiter';
 import type { AlexaSH3ControlDescription, AlexaSH3DeviceDescription, AlexaV3Request } from './AlexaSmartHomeV3/types';
 import type AlexaResponse from './AlexaSmartHomeV3/Alexa/AlexaResponse';
+import type Device from './AlexaSmartHomeV3/Device';
 import type IotAdapter from '../main';
 
 export default class AlexaSH3 {
@@ -35,6 +36,16 @@ export default class AlexaSH3 {
 
     setValidTill(validTill: number): void {
         this.deviceManager?.setValidTill(validTill);
+    }
+
+    /** The devices as they were last collected, for the message `getStateUsages` */
+    get devices(): Device[] {
+        return this.deviceManager.endpoints;
+    }
+
+    /** The changes of the followed states are reported to Alexa (ChangeReport) */
+    get reportsChanges(): boolean {
+        return this.deviceManager.validTill > Date.now();
     }
 
     async getDevices(collectDevices: boolean): Promise<AlexaSH3DeviceDescription[]> {

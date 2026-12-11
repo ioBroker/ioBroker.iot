@@ -200,7 +200,8 @@
     "messagebox": true,
     "supportedMessages": {
       "custom": true,
-      "notifications": true
+      "notifications": true,
+      "stateUsages": true
     },
     "stopBeforeUpdate": true,
     "stopTimeout": 2000,

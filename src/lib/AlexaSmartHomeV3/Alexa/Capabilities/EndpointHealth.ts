@@ -11,4 +11,8 @@ export default class EndpointHealth extends Base {
 
         this._properties = [new Properties.Connectivity(opts)];
     }
+
+    get controllable(): boolean {
+        return false;
+    }
 }

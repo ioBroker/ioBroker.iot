@@ -2109,6 +2109,11 @@ export default class YandexAlisa {
         return result;
     }
 
+    /** The changes of the subscribed states are reported to Yandex, see updateState() */
+    get reportsStates(): boolean {
+        return this.urlKeyOk && !!this.urlKey;
+    }
+
     async getAll(): Promise<void> {
         this.smartDevices = await this._updateDevices();
         this.adapter.log.debug(`[ALISA] SmartDevices: ${JSON.stringify(this.smartDevices)}`);

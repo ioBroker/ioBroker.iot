@@ -2,7 +2,7 @@ import { Types } from '@iobroker/type-detector';
 
 import type { AlexaV3Category, AlexaV3Request, IotExternalPatternControl } from '../types';
 import SceneController from '../Alexa/Capabilities/SceneController';
-import Control from './Control';
+import Control, { type ControlStateIds } from './Control';
 import AlexaResponse from '../Alexa/AlexaResponse';
 import AdapterProvider from '../Helpers/AdapterProvider';
 import EndpointHealth from '../Alexa/Capabilities/EndpointHealth';
@@ -28,6 +28,16 @@ export default class Button extends Control {
      */
     static get type(): Types {
         return Types.button;
+    }
+
+    /** The scene is activated by writing `true` into its SET state */
+    get stateIds(): ControlStateIds {
+        const ids = super.stateIds;
+        const setId = this.states[this.statesMap.set]?.id;
+        if (setId && !ids.write.includes(setId)) {
+            ids.write.push(setId);
+        }
+        return ids;
     }
 
     /**

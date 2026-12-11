@@ -103,6 +103,11 @@ export abstract class Base {
         return '3';
     }
 
+    /** Alexa sends directives to change the properties. A sensor is only read, its states are never written */
+    get controllable(): boolean {
+        return true;
+    }
+
     /**
      * Returns response to Alexa Discovery directive
      */

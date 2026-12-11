@@ -7,4 +7,8 @@ export default class HumiditySensor extends Base {
         super();
         this._properties = [new Properties.RelativeHumidity(opts)];
     }
+
+    get controllable(): boolean {
+        return false;
+    }
 }

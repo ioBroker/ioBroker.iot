@@ -2207,6 +2207,11 @@ export default class GoogleHome {
             .map(device => this.smartDevices[device]);
     }
 
+    /** The changes of the subscribed states are reported to Google (ReportState), see updateState() */
+    get reportsStates(): boolean {
+        return this.urlKeyOk && !!this.urlKey;
+    }
+
     private _findRoomOfId(
         allRooms: string[],
         enums: Record<string, IoBObject>,

@@ -7,6 +7,10 @@ export class ContactSensor extends Base {
         super();
         this._properties = [new Properties.DetectionState(opts)];
     }
+
+    get controllable(): boolean {
+        return false;
+    }
 }
 
 export default ContactSensor;

@@ -41,6 +41,18 @@ export type StateName =
     | 'UNREACH'
     | 'WHITE';
 
+/** The states a control uses, for the message `getStateUsages` */
+export interface ControlStateIds {
+    /** Read to report the state of the device to Alexa */
+    read: string[];
+    /** Written by the directives of Alexa */
+    write: string[];
+    /** Followed by the device manager, which reports their changes to Alexa if it may */
+    subscribed: string[];
+    /** Configured by the user: the object of the control and the states with an own smart name */
+    named: string[];
+}
+
 /**
  * Represents the base functionality for a control in a smart device. A smart device has at least one control.
  * The specific functionality, natively supported capabilities, etc. are defined in derived classes.
@@ -74,6 +86,8 @@ export default class Control {
     protected _enforced: CapabilitiesBase[];
     protected readonly _states: Record<string, IotExternalDetectorState | undefined> = {};
     protected smartName: SmartName | undefined;
+    /** The state, channel or device the control was detected in (with a smart name or as member of an enum) */
+    public readonly objectId: string | undefined;
 
     /**
      * @param detectedControl - The detected control in terms of iobroker type detector.
@@ -81,6 +95,7 @@ export default class Control {
     constructor(detectedControl: IotExternalPatternControl) {
         this.log = new Logger(this);
         this.log.silly(`created instance`);
+        this.objectId = detectedControl.object?.id;
         // find smartName
         const stateWithSmartName = detectedControl.states.find(s => s.smartName);
         this.smartName = stateWithSmartName?.smartName;
@@ -352,6 +367,35 @@ export default class Control {
 
     get states(): Record<string, IotExternalDetectorState | undefined> {
         return this._states;
+    }
+
+    /** The states the control reads, writes and follows, for the message `getStateUsages` */
+    get stateIds(): ControlStateIds {
+        const read = new Set<string>();
+        const write = new Set<string>();
+        for (const capability of this.allCapabilities) {
+            for (const property of capability.properties) {
+                const ids = property.stateIds;
+                ids.read.forEach(id => read.add(id));
+                if (capability.controllable) {
+                    ids.write.forEach(id => write.add(id));
+                }
+            }
+        }
+        // like DeviceManager.collectEndpoints(): the getters of the supported capabilities
+        const subscribed = new Set(
+            this.supported
+                .flatMap(capability => capability.properties)
+                .map(property => property.getId)
+                .filter(id => id),
+        );
+        const named = Object.values(this._states)
+            .filter(state => state?.id && state.smartName)
+            .map(state => state!.id);
+        if (this.objectId) {
+            named.push(this.objectId);
+        }
+        return { read: [...read], write: [...write], subscribed: [...subscribed], named };
     }
 
     get statesMap(): { [lowCaseName: string]: StateName } {

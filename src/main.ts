@@ -1,5 +1,5 @@
 import type { device as DeviceModule } from 'aws-iot-device-sdk';
-import { Adapter, type AdapterOptions, EXIT_CODES, Credentials } from '@iobroker/adapter-core'; // Get common adapter utils
+import { Adapter, type AdapterOptions, EXIT_CODES, Credentials, I18n } from '@iobroker/adapter-core'; // Get common adapter utils
 import { readFileSync } from 'node:fs';
 import axios from 'axios';
 import type { EventEmitter } from 'node:events';
@@ -18,6 +18,16 @@ import { AppNotifications } from './lib/appNotifications';
 import type { IotAdapterConfig } from './lib/types';
 import { MAX_IOT_MESSAGE_LENGTH, packMessage } from './lib/iotMessage';
 import { licenseNotice } from './lib/licenseNotice';
+import {
+    alexaDevices,
+    alisaDevices,
+    collectStateUsages,
+    googleDevices,
+    readStateUsagesRequest,
+    serviceDevices,
+    type StateUsagesAnswer,
+    type UsageGroup,
+} from './lib/stateUsages';
 
 const NONE = '___none___';
 const IOT_KEEPALIVE_SEC = 60;
@@ -63,6 +73,8 @@ class IotAdapter extends Adapter {
     private alertReported = false;
     public login: string = '';
     private password: string = '';
+    /** main() is done: the device lists of the assistants are built (or not used) */
+    private started = false;
 
     public constructor(options: Partial<AdapterOptions> = {}) {
         super({
@@ -351,6 +363,14 @@ class IotAdapter extends Adapter {
                                 }
                             }
                             break;
+                        case 'getStateUsages':
+                            // admin asks where the assistants use states (common.supportedMessages.stateUsages):
+                            // without ids for all of them whenever its object browser opens, so the answer comes from memory
+                            if (obj.callback) {
+                                this.sendTo(obj.from, obj.command, this.getStateUsages(obj.message), obj.callback);
+                            }
+                            break;
+
                         case 'sendNotification':
                             try {
                                 const { message, title } = buildMessageFromNotification(obj.message);
@@ -376,11 +396,61 @@ class IotAdapter extends Adapter {
                     .then(() => {})
                     .catch(error => {
                         this.log.error(`Error in main: ${error.toString()}`);
-                    }),
+                    })
+                    .finally(() => (this.started = true)),
         });
 
         // warning: `this.log = obj => console.log(obj)` does not implemented. Only this.on('log', obj => console.log(obj))
         this.on('log', obj => this.remote?.onLog(obj));
+    }
+
+    /**
+     * Where the assistants use states: the states of the devices that Alexa, Google Home and Alice know, and the
+     * state the service text2command writes
+     *
+     * @param message `{ ids?, lang? }` of admin
+     */
+    getStateUsages(message: unknown): StateUsagesAnswer {
+        if (!this.started) {
+            return { version: 1, usages: [], error: 'The instance is still starting' };
+        }
+        const { ids, lang } = readStateUsagesRequest(message);
+        const language = lang || this.lang;
+        const translated = (key: string): string => {
+            let texts: ioBroker.Translated;
+            try {
+                texts = I18n.getTranslatedObject(key);
+            } catch {
+                // not initialized
+                texts = { en: key };
+            }
+            return texts[language] || texts.en || key;
+        };
+
+        const groups: UsageGroup[] = [];
+        if (this.alexaSH3) {
+            groups.push({ name: 'Alexa', devices: alexaDevices(this.alexaSH3.devices, this.alexaSH3.reportsChanges) });
+        }
+        if (this.googleHome) {
+            groups.push({
+                name: 'Google Home',
+                devices: googleDevices(Object.values(this.googleHome.smartDevices), this.googleHome.reportsStates),
+            });
+        }
+        if (this.yandexAlisa) {
+            groups.push({
+                name: translated('Alice'),
+                devices: alisaDevices(this.yandexAlisa.smartDevices, this.yandexAlisa.reportsStates),
+            });
+        }
+        // the services are only received over the connection to the cloud
+        if (this.device) {
+            groups.push({ name: translated('Services'), devices: serviceDevices(this.config.text2command) });
+        }
+        return {
+            version: 1,
+            usages: collectStateUsages(groups, ids, `#tab-instances/config/system.adapter.${this.namespace}`),
+        };
     }
 
     sendDataToIFTTT(obj: {

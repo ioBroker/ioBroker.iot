@@ -7,4 +7,8 @@ export default class MotionSensor extends Base {
         super();
         this._properties = [new Properties.DetectionState(opts)];
     }
+
+    get controllable(): boolean {
+        return false;
+    }
 }

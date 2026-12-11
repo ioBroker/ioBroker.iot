@@ -173,6 +173,15 @@ export class Base {
     get getId(): string {
         return this._getId;
     }
+
+    /** The IDs of the states the property reads and writes, for the message `getStateUsages` */
+    get stateIds(): { read: string[]; write: string[] } {
+        return {
+            read: this._getId ? [this._getId] : [],
+            write: this._setId ? [this._setId] : [],
+        };
+    }
+
     /**
      * returns last known iobroker value
      */

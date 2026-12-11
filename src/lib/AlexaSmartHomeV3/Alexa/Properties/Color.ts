@@ -72,6 +72,36 @@ export default class Color extends Base {
         };
     }
 
+    /**
+     * The hue is written with the saturation, the brightness is only read (see Hue). Separate red, green and blue
+     * states are read with the white one and written without it (see Rgb).
+     */
+    get stateIds(): { read: string[]; write: string[] } {
+        const { read, write } = super.stateIds;
+        if (this._hal) {
+            if (this._hal.saturation?.id) {
+                read.push(this._hal.saturation.id);
+                write.push(this._hal.saturation.id);
+            }
+            if (this._hal.brightness?.id) {
+                read.push(this._hal.brightness.id);
+            }
+        }
+        const rgb = this._rgbw || this._rgb;
+        if (rgb && 'red' in rgb && rgb.red) {
+            for (const color of [rgb.red, rgb.green, rgb.blue]) {
+                if (color?.id) {
+                    read.push(color.id);
+                    write.push(color.id);
+                }
+            }
+            if (rgb.white?.id) {
+                read.push(rgb.white.id);
+            }
+        }
+        return { read, write };
+    }
+
     alexaValue(value: ioBroker.StateValue | undefined):
         | {
               hue: number;
