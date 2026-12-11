@@ -511,6 +511,19 @@
 ### 0.1.4 (2018-09-26)
 
 -   (bluefox) Initial commit
+## 7.1.7 (2026-11-02)
+- (@GermanBluefox) Admin shows a warning on the update from a version before 7.1.6: Alexa routines with blinds must be edited once
+- (@GermanBluefox) Alexa V3: Alexa may ask for the state of all devices, so the tiles of thermostats, lights, plugs etc. in the Alexa app show their values instead of loading forever. A new device discovery in Alexa is required
+- (@GermanBluefox) Alexa V3: a state with `min` or `max` set to null or empty no longer gets null instead of the value from Alexa, e.g. the temperature of a thermostat
+- (@GermanBluefox) Alexa V3: color lights report a valid color to Alexa, also without a saturation state
+- (@GermanBluefox) Alexa V3 tab: a state added to an existing device is added to it instead of becoming its own device
+- (@GermanBluefox) Alexa V3: states with the old Alexa V2 type SCENE_TRIGGER or ACTIVITY_TRIGGER (e.g. of the scene adapter) are offered to Alexa as scenes again
+- (@GermanBluefox) Alexa V3: HomeMatic devices report their reachability from UNREACH again
+- (@GermanBluefox) Alexa V3: thermostats with modes unknown to Alexa (e.g. MANU) send no empty or double modes in the discovery
+- (@GermanBluefox) Custom skill: "Starte Dialog" is not said twice anymore, and answers in SSML (`<speak>...`) are spoken
+- (@GermanBluefox) Google Home: own attributes of a trait are kept, and a thermostat with its own mode state reports this mode
+- (@GermanBluefox) The request of the Alexa V3 devices by the GUI is logged on debug level
+
 ## 7.1.6 (2026-10-19)
 - (@jtolksdo) Alexa V3: blinds are announced as RangeController "Blind.Lift" and understand "open/close". "Down/up" without an amount closes/opens the blind fully. A new device discovery in Alexa is required. **Breaking:** existing Alexa routines with blinds stop working and must be edited once (remove the blind from the routine, add it again and save). The discovery of a blind is about 600 characters bigger
 - (@jtolksdo) Alexa V3: "down" without an amount lowers a slider instead of raising it

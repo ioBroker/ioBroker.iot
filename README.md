@@ -417,7 +417,7 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 7.1.12 (2026-12-11)
 - (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 - (@GermanBluefox) Updated packages
 - (@GermanBluefox) admin shows which states Alexa, Google Home and Alice use (message `getStateUsages`)
@@ -441,19 +441,6 @@ setState('iot.0.app.message', JSON.stringify({
 - (@GermanBluefox) Google Home: values are converted into the units and ranges of Google (brightness and position in %, color temperature from mired or % into Kelvin within the range of the device), and a state report contains no internal names anymore. This fixes the error "Cannot updateState: INVALID_ARGUMENT"
 - (@GermanBluefox) Google Home: lights with hue and saturation or with separate red, green and blue states report and set the color correctly, and a new color does not change the brightness anymore
 - (@GermanBluefox) Google Home: blinds report the position from ACTUAL instead of SET
-
-### 7.1.7 (2026-11-02)
-- (@GermanBluefox) Admin shows a warning on the update from a version before 7.1.6: Alexa routines with blinds must be edited once
-- (@GermanBluefox) Alexa V3: Alexa may ask for the state of all devices, so the tiles of thermostats, lights, plugs etc. in the Alexa app show their values instead of loading forever. A new device discovery in Alexa is required
-- (@GermanBluefox) Alexa V3: a state with `min` or `max` set to null or empty no longer gets null instead of the value from Alexa, e.g. the temperature of a thermostat
-- (@GermanBluefox) Alexa V3: color lights report a valid color to Alexa, also without a saturation state
-- (@GermanBluefox) Alexa V3 tab: a state added to an existing device is added to it instead of becoming its own device
-- (@GermanBluefox) Alexa V3: states with the old Alexa V2 type SCENE_TRIGGER or ACTIVITY_TRIGGER (e.g. of the scene adapter) are offered to Alexa as scenes again
-- (@GermanBluefox) Alexa V3: HomeMatic devices report their reachability from UNREACH again
-- (@GermanBluefox) Alexa V3: thermostats with modes unknown to Alexa (e.g. MANU) send no empty or double modes in the discovery
-- (@GermanBluefox) Custom skill: "Starte Dialog" is not said twice anymore, and answers in SSML (`<speak>...`) are spoken
-- (@GermanBluefox) Google Home: own attributes of a trait are kept, and a thermostat with its own mode state reports this mode
-- (@GermanBluefox) The request of the Alexa V3 devices by the GUI is logged on debug level
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
