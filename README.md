@@ -417,6 +417,9 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Alisa: fixed discovery failing when one object produced several devices with the same id (#1321)
+
 ### 7.1.12 (2026-12-11)
 - (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 - (@GermanBluefox) Updated packages
