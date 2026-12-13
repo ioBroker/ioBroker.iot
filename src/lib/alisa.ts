@@ -2291,11 +2291,33 @@ export default class YandexAlisa {
         this.usedIds = null;
         this.keys = null;
 
-        result.forEach(entity =>
+        // Yandex requires unique device IDs, but one object can produce several controls (e.g., socket + temperature).
+        // Keep only one entity per ID and prefer the controllable one (on_off), so the switch is not lost.
+        const hasOnOff = (entity: AlisaEntity): boolean =>
+            entity.context.capabilities.some(cap => cap.type === 'devices.capabilities.on_off');
+        const byId = new Map<string, AlisaEntity>();
+        for (const entity of result) {
+            const kept = byId.get(entity.context.id);
+            if (!kept) {
+                byId.set(entity.context.id, entity);
+            } else if (hasOnOff(entity) && !hasOnOff(kept)) {
+                this.adapter.log.debug(
+                    `[ALISA] Skip duplicate device id ${entity.context.id}: ${kept.context.type} (kept ${entity.context.type})`,
+                );
+                byId.set(entity.context.id, entity);
+            } else {
+                this.adapter.log.debug(
+                    `[ALISA] Skip duplicate device id ${entity.context.id}: ${entity.context.type} (kept ${kept.context.type})`,
+                );
+            }
+        }
+        const uniqueResult = Array.from(byId.values());
+
+        uniqueResult.forEach(entity =>
             this.adapter.log.debug(`[ALISA] ${entity.context.id} => ${entity.context.type} ${entity.context.name}`),
         );
 
-        return result;
+        return uniqueResult;
     }
 
     private async _doSmartDeviceAction(
