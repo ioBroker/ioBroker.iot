@@ -227,16 +227,27 @@ export function alisaDevices(entities: AlisaEntityLike[], reportsStates: boolean
 }
 
 /**
+ * The configured text2command instance, or an empty string if text2command is not set or disabled.
+ *
+ * @param text2command the instance number of text2command from the settings, empty or `_` if disabled
+ */
+export function text2commandInstance(text2command: string | undefined | null): string {
+    const instance = text2command === undefined || text2command === null ? '' : `${text2command}`.trim();
+    return instance === '_' ? '' : instance;
+}
+
+/**
  * The services of the cloud that write states: `text2command` writes the received text into the configured
  * text2command instance.
  *
- * @param text2command the instance number of text2command from the settings, empty if not set
+ * @param text2command the instance number of text2command from the settings, empty or `_` if disabled
  */
 export function serviceDevices(text2command: string | undefined | null): UsingDevice[] {
-    if (text2command === undefined || text2command === null || `${text2command}` === '') {
+    const instance = text2commandInstance(text2command);
+    if (!instance) {
         return [];
     }
-    return [{ name: 'text2command', states: [{ id: `text2command.${text2command}.text`, access: ['write'] }] }];
+    return [{ name: 'text2command', states: [{ id: `text2command.${instance}.text`, access: ['write'] }] }];
 }
 
 /**

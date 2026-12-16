@@ -417,6 +417,9 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) text2command set to disabled is no longer reported as usage of `text2command._.text` (#1323)
+
 ### 7.1.13 (2026-12-13)
 - (@GermanBluefox) Alisa: fixed discovery failing when one object produced several devices with the same id (#1321)
 

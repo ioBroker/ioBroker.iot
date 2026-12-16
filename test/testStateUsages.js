@@ -295,6 +295,7 @@ describe('stateUsages', () => {
     it('reports the state the service text2command writes', () => {
         assert.deepStrictEqual(serviceDevices(''), []);
         assert.deepStrictEqual(serviceDevices(undefined), []);
+        assert.deepStrictEqual(serviceDevices('_'), []);
         const usages = usagesById('Services', serviceDevices('0'));
         assert.deepStrictEqual(usages, {
             'text2command.0.text': {
