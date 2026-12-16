@@ -18,6 +18,7 @@ import { AppNotifications } from './lib/appNotifications';
 import type { IotAdapterConfig } from './lib/types';
 import { MAX_IOT_MESSAGE_LENGTH, packMessage } from './lib/iotMessage';
 import { licenseNotice } from './lib/licenseNotice';
+import { healthFindings } from './lib/health';
 import {
     alexaDevices,
     alisaDevices,
@@ -70,6 +71,8 @@ class IotAdapter extends Adapter {
     private caCert: Buffer | null = null;
     private validTill: string | null = null; // null - never read, "--" - user has no license, ISO date string - valid till
     private validTillLastQuery: number = 0;
+    /** iobroker.pro rejected the user or the password: reported to the system health of admin until a connection works */
+    private loginRejected = false;
     private alertReported = false;
     public login: string = '';
     private password: string = '';
@@ -306,6 +309,22 @@ class IotAdapter extends Adapter {
                         case 'updateValidTill':
                             await this.readValidTill(true);
                             this.sendTo(obj.from, obj.command, this.validTill, obj.callback);
+                            break;
+
+                        case 'getHealth':
+                            // the system health of admin: from what is known, without asking the cloud
+                            if (obj.callback) {
+                                this.sendTo(
+                                    obj.from,
+                                    obj.command,
+                                    healthFindings({
+                                        validTill: this.validTill,
+                                        loginRejected: this.loginRejected,
+                                        accountShared: this.connectionDiagnostics.isAccountShared(),
+                                    }),
+                                    obj.callback,
+                                );
+                            }
                             break;
 
                         case 'getServiceEndpoint':
@@ -769,6 +788,7 @@ class IotAdapter extends Adapter {
 
     onConnect(clientId: string): void {
         const restored = this.connectionDiagnostics.onConnect();
+        this.loginRejected = false;
         if (restored) {
             this.log.info(`Connection restored ${restored}`);
         }
@@ -848,6 +868,7 @@ class IotAdapter extends Adapter {
         } catch (error) {
             if (error.response) {
                 if (error.response.status === 401) {
+                    this.loginRejected = true;
                     this.log.error(`Cannot create URL key because of invalid user or password`);
                 }
 
@@ -932,6 +953,7 @@ class IotAdapter extends Adapter {
         } catch (error) {
             if (error.response) {
                 if (error.response.status === 401) {
+                    this.loginRejected = true;
                     this.log.error('Cannot fetch connection certificates because of invalid user or password');
                 } else {
                     this.log.error(`Cannot fetch connection certificates: ${JSON.stringify(error.response.data)}`);

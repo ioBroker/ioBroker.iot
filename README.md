@@ -417,6 +417,9 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Reports to the system health of admin 8.4: a license that ends soon or has ended, a rejected login and an account that another system uses
+
 ### 7.1.13 (2026-12-13)
 - (@GermanBluefox) Alisa: fixed discovery failing when one object produced several devices with the same id (#1321)
 

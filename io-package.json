@@ -201,7 +201,8 @@
     "supportedMessages": {
       "custom": true,
       "notifications": true,
-      "stateUsages": true
+      "stateUsages": true,
+      "health": true
     },
     "stopBeforeUpdate": true,
     "stopTimeout": 2000,

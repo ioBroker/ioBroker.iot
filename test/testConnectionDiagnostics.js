@@ -135,6 +135,10 @@ describe('ConnectionDiagnostics', () => {
         assert.strictEqual(causes[0], undefined);
         assert.strictEqual(causes[1], undefined);
         assert.ok(causes[2].includes('same account'), causes[2]);
+        // told to the system health of admin, until the short connections are older than the window
+        assert.strictEqual(diagnostics.isAccountShared(), true);
+        clock.now += 11 * 60_000;
+        assert.strictEqual(diagnostics.isAccountShared(), false);
     });
 
     it('a long connection resets the short connections', () => {

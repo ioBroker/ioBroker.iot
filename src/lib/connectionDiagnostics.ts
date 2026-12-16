@@ -92,6 +92,18 @@ export default class ConnectionDiagnostics {
         return this.failedAttempts;
     }
 
+    /**
+     * The cloud closed the connection several times shortly after connecting, recently: probably another system uses
+     * the same account. A connection that lasts clears it.
+     */
+    isAccountShared(): boolean {
+        const now = this.now();
+        return (
+            this.shortConnections.filter(ts => now - ts <= SHORT_CONNECTIONS_WINDOW_MS).length >=
+            SHORT_CONNECTIONS_COUNT
+        );
+    }
+
     onPacketSend(packet: MqttPacket): void {
         if (packet?.cmd === 'publish' && typeof packet.topic === 'string') {
             const payload = packet.payload ?? '';
