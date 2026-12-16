@@ -25,6 +25,7 @@ import {
     googleDevices,
     readStateUsagesRequest,
     serviceDevices,
+    text2commandInstance,
     type StateUsagesAnswer,
     type UsageGroup,
 } from './lib/stateUsages';
@@ -1172,9 +1173,10 @@ class IotAdapter extends Adapter {
 
                     return { result: 'Ok' };
                 } else if (type.startsWith('text2command')) {
-                    if (this.config.text2command !== undefined && (this.config.text2command as string) !== '') {
+                    const text2command = text2commandInstance(this.config.text2command);
+                    if (text2command) {
                         try {
-                            await this.setForeignStateAsync(`text2command.${this.config.text2command}.text`, request);
+                            await this.setForeignStateAsync(`text2command.${text2command}.text`, request);
                         } catch (err) {
                             return { result: err };
                         }
