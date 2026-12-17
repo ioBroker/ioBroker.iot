@@ -46,6 +46,8 @@ const RETRY_DELAYS_MS = [
     45_000, // Fifth retry: 45 seconds
 ];
 const MAX_RETRY_DELAY_MS = 60_000; // Cap at 60 seconds for all subsequent retries
+// Errors of the network (e.g. during an internet outage): logged only as warning
+const NETWORK_ERRORS = ['EAI_AGAIN', 'ENOTFOUND', 'ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'EHOSTUNREACH', 'ENETUNREACH'];
 
 // How long to wait for the MQTT DISCONNECT packet to be flushed before the socket is destroyed.
 // Must stay below "stopTimeout" in io-package.json, so the adapter can still close the connection on unload.
@@ -1337,7 +1339,9 @@ class IotAdapter extends Adapter {
         }
         this.restartTimer = setTimeout(() => {
             this.restartTimer = null;
-            void this.startDevice(clientId, login, password, retry);
+            this.startDevice(clientId, login, password, retry).catch(error =>
+                this.log.error(`Cannot restart IoT communication: ${error?.message || error}`),
+            );
         }, delayMs);
     }
 
@@ -1431,7 +1435,8 @@ class IotAdapter extends Adapter {
                 this.log.error(`Cannot fetch validTill: ${response.status} ${response.statusText}`);
             }
         } catch (error) {
-            this.log.error(`Cannot fetch validTill: ${error}`);
+            // e.g. "fetch failed" during an internet outage: the cached value stays valid
+            this.log.warn(`Cannot fetch validTill: ${error}`);
         }
     }
 
@@ -1489,6 +1494,25 @@ class IotAdapter extends Adapter {
                 baseReconnectTimeMs: 5000,
                 keepalive: IOT_KEEPALIVE_SEC,
             });
+            // first of all: an "error" event without a listener terminates the adapter
+            this.device.on('error', error => {
+                const errorTxt =
+                    ((error as Error)?.message && JSON.stringify((error as Error).message)) || JSON.stringify(error);
+                this.connectionDiagnostics.onError(errorTxt);
+                // Network errors are expected during an internet outage and are repeated on every attempt
+                if (NETWORK_ERRORS.some(code => errorTxt.includes(code))) {
+                    this.log.warn(`Error by device connection: ${errorTxt}`);
+                } else {
+                    this.log.error(`Error by device connection: ${errorTxt}`);
+                }
+
+                // restart the iot device if DNS cannot be resolved
+                if (errorTxt.includes('EAI_AGAIN') || errorTxt.includes('ENOTFOUND')) {
+                    const retryDelay = this.getRetryDelay(retry);
+                    this.logRetryAttempt(retryDelay, `DNS name of ${this.config.cloudUrl} cannot be resolved`, false);
+                    this.scheduleRestart(retryDelay, clientId, login, password, retry + 1);
+                }
+            });
             this.remote?.registerDevice(this.device);
 
             this.device.subscribe(`command/${clientId}/#`);
@@ -1508,19 +1532,6 @@ class IotAdapter extends Adapter {
             emitter.on('end', () => this.log.debug('Connection ended'));
             emitter.on('packetsend', (packet: MqttPacket) => this.connectionDiagnostics.onPacketSend(packet));
             emitter.on('packetreceive', () => this.connectionDiagnostics.onPacketReceive());
-            this.device.on('error', error => {
-                const errorTxt =
-                    ((error as Error)?.message && JSON.stringify((error as Error).message)) || JSON.stringify(error);
-                this.connectionDiagnostics.onError(errorTxt);
-                this.log.error(`Error by device connection: ${errorTxt}`);
-
-                // restart the iot device if DNS cannot be resolved
-                if (errorTxt.includes('EAI_AGAIN')) {
-                    const retryDelay = this.getRetryDelay(retry);
-                    this.logRetryAttempt(retryDelay, `DNS name of ${this.config.cloudUrl} cannot be resolved`, true);
-                    this.scheduleRestart(retryDelay, clientId, login, password, retry + 1);
-                }
-            });
 
             this.device.on('message', async (topic: string, request: string | Buffer): Promise<void> => {
                 this.log.debug(`Request ${topic}`);
