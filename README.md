@@ -419,6 +419,7 @@ setState('iot.0.app.message', JSON.stringify({
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) Reports to the system health of admin 8.4: a license that ends soon or has ended, a rejected login and an account that another system uses
+- (@GermanBluefox) `app.title`, `app.expire` and `app.priority` are confirmed with `ack`, and messages to the app are sent also when the URL key cannot be read
 
 ### 7.1.13 (2026-12-13)
 - (@GermanBluefox) Alisa: fixed discovery failing when one object produced several devices with the same id (#1321)

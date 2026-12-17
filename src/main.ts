@@ -19,6 +19,7 @@ import type { IotAdapterConfig } from './lib/types';
 import { MAX_IOT_MESSAGE_LENGTH, packMessage } from './lib/iotMessage';
 import { licenseNotice } from './lib/licenseNotice';
 import { healthFindings } from './lib/health';
+import { confirmAppSetting, confirmAppSettings } from './lib/appSettings';
 import {
     alexaDevices,
     alisaDevices,
@@ -130,6 +131,12 @@ class IotAdapter extends Adapter {
                     } catch (e) {
                         this.log.error(`Cannot send message to app: ${e}`);
                     }
+                }
+                // a title, expiry or priority of the messages to the app is taken over at once
+                try {
+                    await confirmAppSetting(this, id, state);
+                } catch (e) {
+                    this.log.warn(`Cannot confirm ${id}: ${e}`);
                 }
 
                 if (state) {
@@ -1865,6 +1872,11 @@ class IotAdapter extends Adapter {
         this.appNotifications = new AppNotifications(this, this.lang);
         await this.appNotifications.init();
 
+        // A message to the app needs only the login, not the connection to the cloud or the URL key, which may fail
+        // below: else the messages stayed unconfirmed then
+        await this.subscribeStatesAsync('app.message');
+        await confirmAppSettings(this);
+
         this.config.allowedServices = ((this.config.allowedServices as string) || '')
             .split(/[,\s]+/)
             .map(s => s.trim())
@@ -2024,8 +2036,6 @@ class IotAdapter extends Adapter {
 
         this.yandexAlisa?.setLanguage(this.lang);
         await this.yandexAlisa?.updateDevices();
-
-        await this.subscribeStatesAsync('app.message');
     }
 }
 
