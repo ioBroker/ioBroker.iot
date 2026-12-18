@@ -417,7 +417,7 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 7.2.1 (2026-12-18)
 - (@GermanBluefox) The adapter does not crash anymore if the DNS name of the cloud cannot be resolved during an internet outage (#1325)
 
 ### 7.2.0 (2026-12-17)
@@ -434,13 +434,6 @@ setState('iot.0.app.message', JSON.stringify({
 
 ### 7.1.11 (2026-12-02)
 - (@GermanBluefox) A license that has ended is not reported as "about to expire" anymore, but as expired
-
-### 7.1.10 (2026-12-02)
-- (@GermanBluefox) Removed unused blood sugar settings from the configuration (#759)
-- (@GermanBluefox) Custom skill: the intent queryIntentFillWords does not add "Fill Words" to the recognized words anymore (#675)
-- (@GermanBluefox) [GHOME] Scenes (and reboot and camera stream) are not included in the state report anymore, so Google does not reject the whole report with INVALID_ARGUMENT (#1308)
-- (@GermanBluefox) Admin 7.6.17 or newer is required, and `process.env` is not used anymore (repository checker E1090, E5049)
-- (@GermanBluefox) [GHOME] A scene can be deactivated, and a command for several scenes acts on all of them in the same way
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
