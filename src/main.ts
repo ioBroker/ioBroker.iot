@@ -47,7 +47,15 @@ const RETRY_DELAYS_MS = [
 ];
 const MAX_RETRY_DELAY_MS = 60_000; // Cap at 60 seconds for all subsequent retries
 // Errors of the network (e.g. during an internet outage): logged only as warning
-const NETWORK_ERRORS = ['EAI_AGAIN', 'ENOTFOUND', 'ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'EHOSTUNREACH', 'ENETUNREACH'];
+const NETWORK_ERRORS = [
+    'EAI_AGAIN',
+    'ENOTFOUND',
+    'ECONNRESET',
+    'ECONNREFUSED',
+    'ETIMEDOUT',
+    'EHOSTUNREACH',
+    'ENETUNREACH',
+];
 
 // How long to wait for the MQTT DISCONNECT packet to be flushed before the socket is destroyed.
 // Must stay below "stopTimeout" in io-package.json, so the adapter can still close the connection on unload.
