@@ -18,10 +18,31 @@ export function createIotDevice(options: DeviceOptions): DeviceModule {
     const writableFs = fs as unknown as { existsSync: ExistsSync };
     const originalExistsSync = writableFs.existsSync;
     writableFs.existsSync = path => (path === undefined || path === null ? false : originalExistsSync(path));
+    let device: DeviceModule;
     try {
-        return new DeviceModule(options);
+        device = new DeviceModule(options);
     } finally {
         writableFs.existsSync = originalExistsSync;
+    }
+    guardErrors(device);
+    return device;
+}
+
+const ignoreError = (): void => undefined;
+
+/**
+ * Network errors (e.g. "getaddrinfo EAI_AGAIN") are emitted asynchronously as "error" events. An EventEmitter
+ * without an "error" listener throws them as an uncaught exception and terminates the adapter. So the client of the
+ * SDK and - if reachable - its internal MQTT client and socket always get a passive listener.
+ *
+ * @param device the SDK client
+ */
+export function guardErrors(device: EventEmitter): void {
+    const internal = (device as unknown as { device?: { stream?: unknown } }).device;
+    for (const emitter of [device, internal, internal?.stream]) {
+        if (emitter && typeof (emitter as EventEmitter).on === 'function') {
+            (emitter as EventEmitter).on('error', ignoreError);
+        }
     }
 }
 
@@ -31,7 +52,19 @@ export function createIotDevice(options: DeviceOptions): DeviceModule {
  * @param device the discarded SDK client
  */
 export function detachIotDevice(device: EventEmitter): void {
-    device.removeAllListeners();
-    // The SDK can still forward transport errors after end() has completed.
-    device.on('error', () => undefined);
+    // The SDK can still forward transport errors after end() has completed, so the passive listener is set
+    // before the adapter's listeners are removed: there is no moment without an "error" listener.
+    if (!device.listeners('error').includes(ignoreError)) {
+        device.on('error', ignoreError);
+    }
+    for (const event of device.eventNames()) {
+        if (event !== 'error') {
+            device.removeAllListeners(event);
+        }
+    }
+    for (const listener of device.listeners('error')) {
+        if (listener !== ignoreError) {
+            device.removeListener('error', listener as (...args: unknown[]) => void);
+        }
+    }
 }

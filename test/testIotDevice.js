@@ -2,7 +2,7 @@ const assert = require('node:assert');
 const { EventEmitter } = require('node:events');
 const fs = require('node:fs');
 const { join } = require('node:path');
-const { createIotDevice, detachIotDevice } = require('../build/lib/createIotDevice');
+const { createIotDevice, detachIotDevice, guardErrors } = require('../build/lib/createIotDevice');
 
 describe('createIotDevice', () => {
     let originalExistsSync;
@@ -84,5 +84,34 @@ describe('detachIotDevice', () => {
         assert.notStrictEqual(listeners[0], onError);
         // A once-listener would protect only the first late notification.
         assert.strictEqual(retired.rawListeners('error')[0], listeners[0]);
+    });
+
+    it('does not throw DNS errors of a discarded client (#1325)', () => {
+        const retired = new EventEmitter();
+        retired.on('error', () => assert.fail('the discarded client called the adapter'));
+
+        detachIotDevice(retired);
+        assert.doesNotThrow(() => retired.emit('error', new Error('getaddrinfo EAI_AGAIN')));
+
+        // detaching twice (e.g. timeout and end callback) keeps exactly one passive listener
+        detachIotDevice(retired);
+        assert.strictEqual(retired.listenerCount('error'), 1);
+        assert.doesNotThrow(() => retired.emit('error', new Error('getaddrinfo EAI_AGAIN')));
+    });
+
+    it('does not throw DNS errors while a new client is reconnecting (#1325)', () => {
+        const retired = new EventEmitter();
+        const reconnecting = new EventEmitter();
+        const internal = new EventEmitter();
+        reconnecting.device = internal;
+        internal.stream = new EventEmitter();
+
+        detachIotDevice(retired);
+        // the new client and its internal MQTT client get errors before the adapter has attached its handler
+        guardErrors(reconnecting);
+        assert.doesNotThrow(() => retired.emit('error', new Error('getaddrinfo EAI_AGAIN')));
+        assert.doesNotThrow(() => reconnecting.emit('error', new Error('getaddrinfo EAI_AGAIN')));
+        assert.doesNotThrow(() => internal.emit('error', new Error('getaddrinfo EAI_AGAIN')));
+        assert.doesNotThrow(() => internal.stream.emit('error', new Error('getaddrinfo EAI_AGAIN')));
     });
 });
