@@ -15,20 +15,20 @@
     "dependencies": {
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
-        "@iobroker/gui-components": "^10.4.10",
+        "@iobroker/gui-components": "^10.8.0",
         "@iobroker/javascript-rules-dev": "^1.1.0",
-        "@iobroker/types": "^7.2.5",
+        "@iobroker/types": "^8.0.2",
         "@module-federation/runtime": "^2.9.7",
-        "@module-federation/vite": "^1.25.3",
+        "@module-federation/vite": "^1.26.2",
         "@mui/material": "^9.6.0",
         "@mui/styles": "^6.4.8",
         "@originjs/vite-plugin-federation": "^1.4.1",
-        "@types/react": "^19.3.3",
+        "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
-        "@vitejs/plugin-react": "^6.3.1",
+        "@vitejs/plugin-react": "^6.4.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "vite": "^8.4.1",
+        "vite": "^8.4.5",
         "vite-plugin-commonjs": "^0.10.4",
         "vite-plugin-svgr": "^5.2.0"
     },
@@ -36,7 +36,7 @@
         "extends": "react-app"
     },
     "devDependencies": {
-        "typescript": "~5.9.3"
+        "typescript": "~6.0.3"
     },
     "overrides": {
         "undici": "^7.30.1",

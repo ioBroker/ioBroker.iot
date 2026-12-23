@@ -419,6 +419,7 @@ setState('iot.0.app.message', JSON.stringify({
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) Fixed: the channel `smart` was missing, which the health check of admin reported
+- (@GermanBluefox) Updated packages
 
 ### 7.2.2 (2026-12-23)
 - (@GermanBluefox) The state `text2command.0.text` is no longer reported to admin as used when text2command is not installed
