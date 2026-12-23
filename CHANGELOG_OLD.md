@@ -511,6 +511,9 @@
 ### 0.1.4 (2018-09-26)
 
 -   (bluefox) Initial commit
+## 7.1.11 (2026-12-02)
+- (@GermanBluefox) A license that has ended is not reported as "about to expire" anymore, but as expired
+
 ## 7.1.10 (2026-12-02)
 - (@GermanBluefox) Removed unused blood sugar settings from the configuration (#759)
 - (@GermanBluefox) Custom skill: the intent queryIntentFillWords does not add "Fill Words" to the recognized words anymore (#675)
