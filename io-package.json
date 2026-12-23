@@ -449,6 +449,26 @@
       "native": {}
     },
     {
+      "_id": "smart",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Voice assistants",
+          "de": "Sprachassistenten",
+          "ru": "Голосовые помощники",
+          "pt": "Assistentes de voz",
+          "nl": "Spraakassistenten",
+          "fr": "Assistants vocaux",
+          "it": "Assistenti vocali",
+          "es": "Asistentes de voz",
+          "pl": "Asystenci głosowi",
+          "uk": "Голосові помічники",
+          "zh-cn": "语音助手"
+        }
+      },
+      "native": {}
+    },
+    {
       "_id": "smart.lastFunction",
       "type": "state",
       "common": {
