@@ -227,18 +227,29 @@ export function alisaDevices(entities: AlisaEntityLike[], reportsStates: boolean
 }
 
 /**
- * The services of the cloud that write states: `text2command` writes the received text into the configured
- * text2command instance. The setting is "0" by default, also where text2command is not installed: then nothing is
- * written, and the state that does not exist is not reported as used.
+ * The configured text2command instance, or an empty string if text2command is not set or disabled.
  *
- * @param text2command the instance number of text2command from the settings, empty if not set
+ * @param text2command the instance number of text2command from the settings, empty or `_` if disabled
+ */
+export function text2commandInstance(text2command: string | undefined | null): string {
+    const instance = text2command === undefined || text2command === null ? '' : `${text2command}`.trim();
+    return instance === '_' ? '' : instance;
+}
+
+/**
+ * The services of the cloud that write states: `text2command` writes the received text into the configured
+ * text2command instance. The setting is "0" by default, also where text2command is not installed: the state of an
+ * instance that does not exist is not reported as used.
+ *
+ * @param text2command the instance number of text2command from the settings, empty or `_` if disabled
  * @param installed whether this instance of text2command exists
  */
 export function serviceDevices(text2command: string | undefined | null, installed: boolean): UsingDevice[] {
-    if (!installed || text2command === undefined || text2command === null || `${text2command}` === '') {
+    const instance = text2commandInstance(text2command);
+    if (!installed || !instance) {
         return [];
     }
-    return [{ name: 'text2command', states: [{ id: `text2command.${text2command}.text`, access: ['write'] }] }];
+    return [{ name: 'text2command', states: [{ id: `text2command.${instance}.text`, access: ['write'] }] }];
 }
 
 /**

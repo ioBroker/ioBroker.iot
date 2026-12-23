@@ -27,6 +27,7 @@ import {
     googleDevices,
     readStateUsagesRequest,
     serviceDevices,
+    text2commandInstance,
     type StateUsagesAnswer,
     type UsageGroup,
 } from './lib/stateUsages';
@@ -117,7 +118,7 @@ class IotAdapter extends Adapter {
                 }
                 // if it is an instance
                 if (id.startsWith('system.adapter.')) {
-                    if (id === `system.adapter.text2command.${this.config.text2command}`) {
+                    if (id === `system.adapter.text2command.${text2commandInstance(this.config.text2command)}`) {
                         this.text2commandInstalled = !!obj;
                     }
                     // try to find it in special adapters
@@ -1219,9 +1220,10 @@ class IotAdapter extends Adapter {
 
                     return { result: 'Ok' };
                 } else if (type.startsWith('text2command')) {
-                    if (this.config.text2command !== undefined && (this.config.text2command as string) !== '') {
+                    const text2command = text2commandInstance(this.config.text2command);
+                    if (text2command) {
                         try {
-                            await this.setForeignStateAsync(`text2command.${this.config.text2command}.text`, request);
+                            await this.setForeignStateAsync(`text2command.${text2command}.text`, request);
                         } catch (err) {
                             return { result: err };
                         }
@@ -1942,10 +1944,9 @@ class IotAdapter extends Adapter {
         // detect netatmo creation
         await this.subscribeForeignObjectsAsync('*');
 
-        if (this.config.text2command !== undefined && `${this.config.text2command}` !== '') {
-            const instance = await this.getForeignObjectAsync(
-                `system.adapter.text2command.${this.config.text2command}`,
-            );
+        const text2command = text2commandInstance(this.config.text2command);
+        if (text2command) {
+            const instance = await this.getForeignObjectAsync(`system.adapter.text2command.${text2command}`);
             this.text2commandInstalled = !!instance;
         }
 

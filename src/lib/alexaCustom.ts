@@ -1,4 +1,5 @@
 import textsT from './texts';
+import { text2commandInstance } from './stateUsages';
 import type { IotAdapterConfig } from './types';
 import type IotAdapter from '../main';
 
@@ -814,13 +815,10 @@ export default class AlexaCustom {
                         textTimeout = `Die Verarbeitung von ${text} ist nicht möglich!`;
                     }
 
-                    if (
-                        this.config.text2command !== null &&
-                        this.config.text2command !== undefined &&
-                        (this.config.text2command as string) !== ''
-                    ) {
+                    const text2command = text2commandInstance(this.config.text2command);
+                    if (text2command) {
                         const state = await this.adapter.getForeignStateAsync(
-                            `system.adapter.text2command.${this.config.text2command}.alive`,
+                            `system.adapter.text2command.${text2command}.alive`,
                         );
                         if (state?.val) {
                             return new Promise<AlexaCustomResponse>(
@@ -837,7 +835,7 @@ export default class AlexaCustom {
                                         text = `${this.config.language};${text}`;
                                     }
 
-                                    this.adapter.sendTo(`text2command.${this.config.text2command}`, text, result => {
+                                    this.adapter.sendTo(`text2command.${text2command}`, text, result => {
                                         const typedResult: {
                                             response: string;
                                         } = result as any;

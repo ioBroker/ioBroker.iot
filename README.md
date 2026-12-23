@@ -419,6 +419,7 @@ setState('iot.0.app.message', JSON.stringify({
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) The state `text2command.0.text` is no longer reported to admin as used when text2command is not installed
+- (@GermanBluefox) text2command set to disabled is no longer reported as usage of `text2command._.text` (#1323)
 
 ### 7.2.1 (2026-12-18)
 - (@GermanBluefox) The adapter does not crash anymore if the DNS name of the cloud cannot be resolved during an internet outage (#1325)

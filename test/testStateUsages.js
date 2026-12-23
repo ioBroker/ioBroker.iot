@@ -9,6 +9,7 @@ const {
     googleDevices,
     readStateUsagesRequest,
     serviceDevices,
+    text2commandInstance,
 } = require('../build/lib/stateUsages');
 
 const LINK = '#tab-instances/config/system.adapter.iot.0';
@@ -295,6 +296,7 @@ describe('stateUsages', () => {
     it('reports the state the service text2command writes, only if its instance exists', () => {
         assert.deepStrictEqual(serviceDevices('', true), []);
         assert.deepStrictEqual(serviceDevices(undefined, true), []);
+        assert.deepStrictEqual(serviceDevices('_', true), []);
         // the setting is "0" by default, also where text2command is not installed
         assert.deepStrictEqual(serviceDevices('0', false), []);
         const usages = usagesById('Services', serviceDevices('0', true));
@@ -306,6 +308,15 @@ describe('stateUsages', () => {
                 link: LINK,
             },
         });
+    });
+
+    it('treats an empty or disabled text2command setting as not set', () => {
+        assert.strictEqual(text2commandInstance(undefined), '');
+        assert.strictEqual(text2commandInstance(null), '');
+        assert.strictEqual(text2commandInstance(''), '');
+        assert.strictEqual(text2commandInstance('_'), '');
+        assert.strictEqual(text2commandInstance(' _ '), '');
+        assert.strictEqual(text2commandInstance('0'), '0');
     });
 
     it('returns only the usages of the asked IDs, one per place and ID', () => {
