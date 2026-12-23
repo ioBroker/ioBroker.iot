@@ -417,7 +417,7 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 7.2.3 (2026-12-23)
 - (@GermanBluefox) Fixed: the channel `smart` was missing, which the health check of admin reported
 - (@GermanBluefox) Updated packages
 
@@ -434,11 +434,6 @@ setState('iot.0.app.message', JSON.stringify({
 
 ### 7.1.13 (2026-12-13)
 - (@GermanBluefox) Alisa: fixed discovery failing when one object produced several devices with the same id (#1321)
-
-### 7.1.12 (2026-12-11)
-- (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
-- (@GermanBluefox) Updated packages
-- (@GermanBluefox) admin shows which states Alexa, Google Home and Alice use (message `getStateUsages`)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

@@ -1,0 +1,1 @@
+import{a as e,k as t,n}from"./_virtual_mf___mfe_internal__ActionVisu__mf_owner__75782069649067__loadShare__shared-Lx4hIrqR.js";n.createRoot(document.getElementById(`root`)).render(e(t.StrictMode,{}));

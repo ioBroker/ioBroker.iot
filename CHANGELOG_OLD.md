@@ -511,6 +511,11 @@
 ### 0.1.4 (2018-09-26)
 
 -   (bluefox) Initial commit
+## 7.1.12 (2026-12-11)
+- (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
+- (@GermanBluefox) Updated packages
+- (@GermanBluefox) admin shows which states Alexa, Google Home and Alice use (message `getStateUsages`)
+
 ## 7.1.11 (2026-12-02)
 - (@GermanBluefox) A license that has ended is not reported as "about to expire" anymore, but as expired
 

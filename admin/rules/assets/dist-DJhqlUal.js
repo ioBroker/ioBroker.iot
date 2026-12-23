@@ -1,0 +1,1 @@
+import{a as e,i as t,o as n,r,t as i}from"./utils-B0-KJLDo.js";var a=null;function o(e){var o;let s=i(e.name,e.version),c={...e,id:e.id||``};return s?(s.initOptions(c),a||=s,s):a=(o=new((t())||r)({id:`${c.name}@${c.version||Date.now()}`,...c}),n(o),o)}e(r);export{o as t};
