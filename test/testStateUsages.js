@@ -292,10 +292,12 @@ describe('stateUsages', () => {
         });
     });
 
-    it('reports the state the service text2command writes', () => {
-        assert.deepStrictEqual(serviceDevices(''), []);
-        assert.deepStrictEqual(serviceDevices(undefined), []);
-        const usages = usagesById('Services', serviceDevices('0'));
+    it('reports the state the service text2command writes, only if its instance exists', () => {
+        assert.deepStrictEqual(serviceDevices('', true), []);
+        assert.deepStrictEqual(serviceDevices(undefined, true), []);
+        // the setting is "0" by default, also where text2command is not installed
+        assert.deepStrictEqual(serviceDevices('0', false), []);
+        const usages = usagesById('Services', serviceDevices('0', true));
         assert.deepStrictEqual(usages, {
             'text2command.0.text': {
                 id: 'text2command.0.text',

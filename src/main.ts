@@ -89,6 +89,8 @@ class IotAdapter extends Adapter {
     private password: string = '';
     /** main() is done: the device lists of the assistants are built (or not used) */
     private started = false;
+    /** Whether the instance of text2command from the settings exists, for the message `getStateUsages` */
+    private text2commandInstalled = false;
 
     public constructor(options: Partial<AdapterOptions> = {}) {
         super({
@@ -115,6 +117,9 @@ class IotAdapter extends Adapter {
                 }
                 // if it is an instance
                 if (id.startsWith('system.adapter.')) {
+                    if (id === `system.adapter.text2command.${this.config.text2command}`) {
+                        this.text2commandInstalled = !!obj;
+                    }
                     // try to find it in special adapters
                     const adpr = SPECIAL_ADAPTERS.find(a => id.startsWith(`system.adapter.${a}.`));
                     // if found and it is really instance
@@ -481,7 +486,10 @@ class IotAdapter extends Adapter {
         }
         // the services are only received over the connection to the cloud
         if (this.device) {
-            groups.push({ name: translated('Services'), devices: serviceDevices(this.config.text2command) });
+            groups.push({
+                name: translated('Services'),
+                devices: serviceDevices(this.config.text2command, this.text2commandInstalled),
+            });
         }
         return {
             version: 1,
@@ -1933,6 +1941,13 @@ class IotAdapter extends Adapter {
 
         // detect netatmo creation
         await this.subscribeForeignObjectsAsync('*');
+
+        if (this.config.text2command !== undefined && `${this.config.text2command}` !== '') {
+            const instance = await this.getForeignObjectAsync(
+                `system.adapter.text2command.${this.config.text2command}`,
+            );
+            this.text2commandInstalled = !!instance;
+        }
 
         await this.subscribeStatesAsync('smart.*');
 
