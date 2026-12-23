@@ -3,6 +3,19 @@
     "name": "iot",
     "version": "7.2.2",
     "news": {
+      "NEXT": {
+        "en": "Fixed: the channel `smart` was missing, which the health check of admin reported\nUpdated packages",
+        "de": "Behoben: Der Kanal `smart` fehlte, was der Health-Check von admin gemeldet hat\nPakete aktualisiert",
+        "ru": "Исправлено: отсутствовал канал `smart`, о чём сообщала проверка состояния системы в admin\nОбновлены пакеты",
+        "pt": "Corrigido: faltava o canal `smart`, o que a verificação do estado do sistema do admin comunicava\nPacotes atualizados",
+        "nl": "Opgelost: het kanaal `smart` ontbrak, wat de statuscontrole van admin meldde\nPakketten bijgewerkt",
+        "fr": "Corrigé : le canal `smart` manquait, ce que signalait le contrôle de santé d'admin\nPaquets mis à jour",
+        "it": "Corretto: mancava il canale `smart`, come segnalato dal controllo dello stato del sistema di admin\nPacchetti aggiornati",
+        "es": "Corregido: faltaba el canal `smart`, lo que notificaba la comprobación de estado de admin\nPaquetes actualizados",
+        "pl": "Naprawiono: brakowało kanału `smart`, co zgłaszała kontrola stanu systemu w admin\nZaktualizowano pakiety",
+        "uk": "Виправлено: бракувало каналу `smart`, про що повідомляла перевірка стану системи в admin\nОновлено пакети",
+        "zh-cn": "已修复：缺少通道 `smart`，admin 的健康检查会报告此问题\n更新了软件包"
+      },
       "7.2.2": {
         "en": "The state `text2command.0.text` is no longer reported to admin as used when text2command is not installed\ntext2command set to disabled is no longer reported as usage of `text2command._.text` (#1323)",
         "de": "Der Status `text2command.0.text` wird Admin nicht mehr gemeldet, wenn text2command nicht installiert ist\nDeaktiviert wird nicht mehr als `text2command._.text` gemeldet (#1323)",
