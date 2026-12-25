@@ -19,7 +19,7 @@ import {
     VolumeUp,
     Percent,
 } from '@mui/icons-material';
-import { MdBlinds, MdOutlineSensors, MdOutlineThermostat, MdPlayArrow } from 'react-icons/md';
+import { MdBlinds, MdOutlineSensors, MdOutlineThermostat, MdPlayArrow, MdSensorOccupied } from 'react-icons/md';
 import { AiFillUnlock } from 'react-icons/ai';
 import { BsFillDoorOpenFill, BsFillVolumeUpFill } from 'react-icons/bs';
 import { CgMenuMotion } from 'react-icons/cg';
@@ -57,6 +57,7 @@ const SMART_TYPES: Types[] = [
     Types.rgbwSingle,
     Types.ct,
     Types.motion,
+    Types.presence,
     Types.slider,
     Types.percentage,
     Types.temperature,
@@ -186,6 +187,7 @@ export const DEVICES: Record<string, { label: string; icon: IconType; color: str
     Lock: { label: 'Lock', icon: AiFillUnlock, color: '#c9030a' },
     Motion: { label: 'Motion', icon: CgMenuMotion, color: '#149100' },
     Percentage: { label: 'Percentage', icon: Percent, color: '#fa8547' },
+    Presence: { label: 'Presence', icon: MdSensorOccupied, color: '#149100' },
     Rgb: { label: 'RGB(W)', icon: IoIosColorPalette, color: '#5a9600' },
     RgbSingle: { label: 'RGB single', icon: IoIosColorPalette, color: '#5a9600' },
     RgbwSingle: { label: 'RGBW single', icon: IoIosColorPalette, color: '#5a9600' },

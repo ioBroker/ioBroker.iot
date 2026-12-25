@@ -282,6 +282,29 @@ describe('AlexaSmartHomeV3 - Discovery', function () {
             );
         });
 
+        it('Discovery of a presence sensor as a motion sensor', async function () {
+            const event = await helpers.getSample('Discovery/Discovery.request.json');
+
+            const deviceManager = new DeviceManager();
+            deviceManager.addDevice(
+                new Device({
+                    id: endpointId,
+                    friendlyName,
+                    controls: [helpers.presenceControl()],
+                }),
+            );
+
+            const response = await deviceManager.handleAlexaEvent(event);
+            assert.equal(await helpers.validateAnswer(response), null, 'Schema should be valid');
+
+            const [endpoint] = response.event.payload.endpoints;
+            assert.deepEqual(endpoint.displayCategories, ['MOTION_SENSOR']);
+            assert.deepEqual(
+                endpoint.capabilities.map(capability => capability.interface),
+                ['Alexa', 'Alexa.MotionSensor', 'Alexa.EndpointHealth'],
+            );
+        });
+
         it('Discovery of a smart lock', async function () {
             const event = await helpers.getSample('Discovery/Discovery.request.json');
 

@@ -280,6 +280,8 @@ class YandexAliceConverter {
             [Types.gate]: this._processLock.bind(this),
             // sensors
             [Types.motion]: this._processMotion.bind(this),
+            // Alisa has no presence sensor, so it is offered as a motion sensor
+            [Types.presence]: this._processMotion.bind(this),
             [Types.door]: this._processContact.bind(this),
             [Types.window]: this._processContact.bind(this),
             [Types.temperature]: this._processTemperature.bind(this),

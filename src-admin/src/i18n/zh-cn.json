@@ -324,5 +324,6 @@
     "tooltip_noCommon": "如果启用，则仅为此实例存储设置。所以在另一个实例中，可以设置其他名称。",
     "tooltip_responseOID": "对于每个命令，将生成文本响应。您可以在此处定义必须写入此文本的对象ID。例如。 sayit.0.tts.text。",
     "tooltip_restartOnDisconnect": "在与云连接丢失后缺少与Alexa的连接的解决方法。使用此选项，您可以在每次断开连接后重新启动适配器，它将起作用。",
-    "window": "窗户"
+    "window": "窗户",
+    "Presence": "存在"
 }

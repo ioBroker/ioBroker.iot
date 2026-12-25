@@ -324,5 +324,6 @@
     "tooltip_noCommon": "Se abilitato, le impostazioni verranno memorizzate solo per questa istanza. Quindi in un'altra istanza potrebbero essere impostati gli altri nomi.",
     "tooltip_responseOID": "Per ogni comando verrà generata la risposta testuale. È possibile definire qui l'ID oggetto, dove questo testo deve essere scritto. Per esempio. sayit.0.tts.text.",
     "tooltip_restartOnDisconnect": "Soluzione alternativa per la mancata connessione ad Alexa dopo la perdita della connessione al cloud. Con questa opzione è possibile riavviare l'adattatore dopo ogni disconnessione e funzionerà.",
-    "window": "finestra"
+    "window": "finestra",
+    "Presence": "Presenza"
 }

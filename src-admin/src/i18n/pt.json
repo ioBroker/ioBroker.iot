@@ -324,5 +324,6 @@
     "tooltip_noCommon": "Se ativado, as configurações serão armazenadas somente para esta instância. Então, na outra instância, outros nomes podem ser definidos.",
     "tooltip_responseOID": "Para cada comando, uma resposta de texto é gerada. Aqui você pode especificar o ID do objeto ao qual a resposta de texto deve ser enviada, por exemplo sayit.0.tts.text.",
     "tooltip_restartOnDisconnect": "Solução alternativa para falta de comunicação com o Alexa após a desconexão. Isso pode forçar você a reiniciar o adaptador e solucionar o problema.",
-    "window": "janela"
+    "window": "janela",
+    "Presence": "Presença"
 }
