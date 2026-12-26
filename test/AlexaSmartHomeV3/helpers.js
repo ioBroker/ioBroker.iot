@@ -361,6 +361,16 @@ const Helpers = {
         return new Controls.Motion(this.motionConfig());
     },
 
+    presenceConfig: function () {
+        const config = JSON.parse(JSON.stringify(this.motionConfig()).replaceAll('sensor.motion', 'sensor.presence'));
+        config.type = 'presence';
+        return config;
+    },
+
+    presenceControl: function () {
+        return Controls.factory(this.presenceConfig());
+    },
+
     doorControl: function () {
         return new Controls.Door(require('./Resources/door.json'));
     },

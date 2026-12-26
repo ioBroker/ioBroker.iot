@@ -324,5 +324,6 @@
     "tooltip_noCommon": "Indien ingeschakeld, worden de instellingen alleen voor deze instantie opgeslagen. Dus in het andere geval kunnen de andere namen worden ingesteld.",
     "tooltip_responseOID": "Voor elke opdracht wordt het tekstantwoord gegenereerd. U kunt hier de Object-ID definiëren, waar deze tekst naartoe moet worden geschreven. Bijv. sayit.0.tts.text.",
     "tooltip_restartOnDisconnect": "Oplossing voor ontbrekende verbinding met Alexa nadat de verbinding met de cloud verloren was gegaan. Met deze optie kunt u de adapter opnieuw opstarten na elke verbreking en het zal werken.",
-    "window": "raam"
+    "window": "raam",
+    "Presence": "Aanwezigheid"
 }

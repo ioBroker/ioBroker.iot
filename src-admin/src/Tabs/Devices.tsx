@@ -157,6 +157,7 @@ const ALEXA_SUPPORTED_TYPES: ReadonlySet<Types> = new Set<Types>([
     Types.lock,
     Types.motion,
     Types.percentage,
+    Types.presence,
     Types.rgb,
     Types.rgbSingle,
     Types.rgbwSingle,

@@ -14,6 +14,7 @@ import Light from './Light';
 import Lock from './Lock';
 import Motion from './Motion';
 import Percentage from './Percentage';
+import Presence from './Presence';
 import ReadOnlyDetector from './ReadOnlyDetector';
 import Rgb from './Rgb';
 import RgbSingle from './RgbSingle';
@@ -74,6 +75,9 @@ export default {
         if (item.type === Percentage.type) {
             return new Percentage(item);
         }
+        if (item.type === Presence.type) {
+            return new Presence(item);
+        }
         if (item.type === Rgb.type) {
             return new Rgb(item);
         }
@@ -126,6 +130,7 @@ export default {
     Light,
     Lock,
     Motion,
+    Presence,
     ReadOnlyDetector,
     Rgb,
     RgbSingle,

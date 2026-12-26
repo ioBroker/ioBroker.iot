@@ -6,7 +6,7 @@
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
         "@iobroker/gui-components": "^10.8.0",
-        "@iobroker/type-detector": "^6.3.1",
+        "@iobroker/type-detector": "^6.4.0",
         "@iobroker/types": "^8.0.2",
         "@mui/icons-material": "^9.6.0",
         "@mui/material": "^9.6.0",

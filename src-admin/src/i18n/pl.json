@@ -324,5 +324,6 @@
     "tooltip_noCommon": "Jeśli jest włączona, ustawienia będą przechowywane tylko dla tej instancji. Tak więc w innym przypadku można ustawić inne nazwy.",
     "tooltip_responseOID": "Dla każdego polecenia zostanie wygenerowana odpowiedź tekstowa. Możesz tu zdefiniować identyfikator obiektu, do którego należy zapisać ten tekst. Na przykład. sayit.0.tts.text.",
     "tooltip_restartOnDisconnect": "Rozwiązano problem braku połączenia z Alexa po utracie połączenia z chmurą. Dzięki tej opcji można ponownie uruchomić adapter po każdym rozłączeniu i będzie działać.",
-    "window": "okno"
+    "window": "okno",
+    "Presence": "Obecność"
 }

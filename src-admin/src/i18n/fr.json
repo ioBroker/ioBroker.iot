@@ -324,5 +324,6 @@
     "tooltip_noCommon": "Si activé, les paramètres seront stockés uniquement pour cette instance. Dans un autre cas, les autres noms pourraient être définis.",
     "tooltip_responseOID": "Pour chaque commande, la réponse textuelle sera générée. Vous pouvez définir ici l'ID de l'objet, où ce texte doit être écrit. Par exemple. sayit.0.tts.text.",
     "tooltip_restartOnDisconnect": "Solution de contournement pour la connexion manquante à Alexa après la connexion au cloud a été perdue. Avec cette option, vous pouvez redémarrer l'adaptateur après chaque déconnexion et cela fonctionnera.",
-    "window": "fenêtre"
+    "window": "fenêtre",
+    "Presence": "Présence"
 }
