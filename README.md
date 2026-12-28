@@ -419,6 +419,7 @@ setState('iot.0.app.message', JSON.stringify({
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) Presence sensors (device type `presence`, role `sensor.presence`) are offered to Alexa and Alisa as motion sensors
+- (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, only the master is connected to the cloud
 
 ### 7.2.3 (2026-12-23)
 - (@GermanBluefox) Fixed: the channel `smart` was missing, which the health check of admin reported

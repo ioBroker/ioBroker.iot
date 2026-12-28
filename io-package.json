@@ -185,6 +185,13 @@
     "loglevel": "info",
     "readme": "https://github.com/ioBroker/ioBroker.iot/blob/master/README.md",
     "icon": "iot.svg",
+    "redundancy": {
+      "supportedModes": [
+        "cold",
+        "warm"
+      ],
+      "mode": "warm"
+    },
     "connectionType": "cloud",
     "dataSource": "push",
     "tier": 3,
