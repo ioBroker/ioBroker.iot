@@ -135,6 +135,7 @@
     "Instance must be enabled": "Exemplaar moet zijn ingeschakeld",
     "Instance must run to deliver the data": "Het exemplaar moet worden uitgevoerd om de gegevens te bezorgen",
     "Invalid object": "Ongeldig object",
+    "Inverted (0% = open, 100% = closed)": "Omgekeerd (0% = open, 100% = gesloten)",
     "Language": "Taal",
     "Light": "Licht",
     "List of devices to print out, e.g. to give all device names to your partner.": "Lijst met af te drukken apparaten, b.v. om alle apparaatnamen aan uw partner te geven.",

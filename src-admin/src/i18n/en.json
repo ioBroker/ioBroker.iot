@@ -135,6 +135,7 @@
     "Instance must be enabled": "Instance must be enabled",
     "Instance must run to deliver the data": "The instance must run to deliver the data",
     "Invalid object": "Invalid object",
+    "Inverted (0% = open, 100% = closed)": "Inverted (0% = open, 100% = closed)",
     "Language": "Language",
     "Light": "Light",
     "List of devices to print out, e.g. to give all device names to your partner.": "List of devices to print out, e.g. to give all device names to your partner.",

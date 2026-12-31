@@ -698,6 +698,29 @@ export interface UpdateSmartNameOptions {
     noAutoDetect?: boolean;
 }
 
+/** Writes the option "inverted" into the smart name, because Utils.updateSmartNameEx does not know it */
+export function updateInverted(
+    obj: ioBroker.StateObject,
+    inverted: boolean,
+    options: { instanceId: string; noCommon?: boolean; language: ioBroker.Languages },
+): void {
+    let parent: Record<string, any> = obj.common;
+    if (options.noCommon) {
+        obj.common.custom ||= {};
+        obj.common.custom[options.instanceId] ||= {};
+        parent = obj.common.custom[options.instanceId];
+    }
+    if (typeof parent.smartName === 'string') {
+        parent.smartName = { [options.language]: parent.smartName };
+    }
+    if (inverted) {
+        parent.smartName ||= {};
+        parent.smartName.inverted = true;
+    } else if (parent.smartName) {
+        delete parent.smartName.inverted;
+    }
+}
+
 export function getName(name: ioBroker.StringOrTranslated | undefined, lang: ioBroker.Languages): string {
     if (name && typeof name === 'object') {
         return name[lang] || name.en;
