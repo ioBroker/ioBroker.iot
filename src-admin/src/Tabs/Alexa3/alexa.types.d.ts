@@ -491,7 +491,7 @@ export type SmartNameObject = { [lang in ioBroker.Languages]?: string } & {
     noAutoDetect?: boolean;
     inverted?: boolean; // only for blinds: 0 % = open, 100 % = closed
 };
-export type SmartName =null | false | string | SmartNameObject;
+export type SmartName = null | false | string | SmartNameObject;
 
 export interface IotInternalDetectorState extends InternalDetectorState {
     id: string;

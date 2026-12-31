@@ -427,7 +427,7 @@ setState('iot.0.app.message', JSON.stringify({
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) Presence sensors (device type `presence`, role `sensor.presence`) are offered to Alexa and Alisa as motion sensors
-* (GermanBluefox) Alexa: added the option `inverted` for blinds where 0% means open and 100% means closed (#1335)
+- (@GermanBluefox) Alexa: added the option `inverted` for blinds where 0% means open and 100% means closed (#1335)
 
 ### 7.2.3 (2026-12-23)
 - (@GermanBluefox) Fixed: the channel `smart` was missing, which the health check of admin reported
