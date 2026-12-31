@@ -425,7 +425,7 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 7.2.4 (2026-12-31)
 - (@GermanBluefox) Presence sensors (device type `presence`, role `sensor.presence`) are offered to Alexa and Alisa as motion sensors
 - (@GermanBluefox) Alexa: added the option `inverted` for blinds where 0% means open and 100% means closed (#1335)
 
@@ -443,9 +443,6 @@ setState('iot.0.app.message', JSON.stringify({
 ### 7.2.0 (2026-12-17)
 - (@GermanBluefox) Reports to the system health of admin 8.4: a license that ends soon or has ended, a rejected login and an account that another system uses
 - (@GermanBluefox) `app.title`, `app.expire` and `app.priority` are confirmed with `ack`, and messages to the app are sent also when the URL key cannot be read
-
-### 7.1.13 (2026-12-13)
-- (@GermanBluefox) Alisa: fixed discovery failing when one object produced several devices with the same id (#1321)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

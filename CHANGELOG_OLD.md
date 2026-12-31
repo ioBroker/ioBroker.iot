@@ -511,6 +511,9 @@
 ### 0.1.4 (2018-09-26)
 
 -   (bluefox) Initial commit
+## 7.1.13 (2026-12-13)
+- (@GermanBluefox) Alisa: fixed discovery failing when one object produced several devices with the same id (#1321)
+
 ## 7.1.12 (2026-12-11)
 - (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 - (@GermanBluefox) Updated packages
