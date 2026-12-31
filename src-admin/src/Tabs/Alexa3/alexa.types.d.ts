@@ -489,6 +489,7 @@ export type SmartNameObject = { [lang in ioBroker.Languages]?: string } & {
     byON?: string | null; // it could be 'stored' or percent as string
     toggle?: boolean;
     noAutoDetect?: boolean;
+    inverted?: boolean; // only for blinds: 0 % = open, 100 % = closed
 };
 export type SmartName = null | false | string | SmartNameObject;
 

@@ -135,6 +135,7 @@
     "Instance must be enabled": "必须启用实例",
     "Instance must run to deliver the data": "必须运行实例才能传递数据",
     "Invalid object": "无效的对象",
+    "Inverted (0% = open, 100% = closed)": "反转（0% = 打开，100% = 关闭）",
     "Language": "语言",
     "Light": "光",
     "List of devices to print out, e.g. to give all device names to your partner.": "要打印的设备列表，例如将所有设备名称提供给您的合作伙伴。",

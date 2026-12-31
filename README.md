@@ -108,6 +108,14 @@ Example:
 
 You can select the behavior of ON command will come for the number state. The specific value can be selected, or the last non-zero value will be used.
 
+### Inverted blinds (Alexa)
+
+By default, 0% means closed and 100% means open for blinds. If your blind works the other way round (0% = open, 100% = closed), activate the option `Inverted (0% = open, 100% = closed)` of the blind in the Alexa devices tab.
+The percent values are not converted: only the commands like "open", "close", "up" and "down" use the opposite direction.
+
+-   Alexa must discover the devices again after the option was changed.
+-   If several blinds are combined in one Alexa device, all of them must have the same direction. Otherwise, the adapter writes a warning into the log.
+
 ### Write response to
 
 For every command, the text response will be generated. You can define here the Object ID, where this text must be written to. E.g. _sayit.0.tts.text_.
@@ -419,6 +427,7 @@ setState('iot.0.app.message', JSON.stringify({
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) Presence sensors (device type `presence`, role `sensor.presence`) are offered to Alexa and Alisa as motion sensors
+- (@GermanBluefox) Alexa: added the option `inverted` for blinds where 0% means open and 100% means closed (#1335)
 
 ### 7.2.3 (2026-12-23)
 - (@GermanBluefox) Fixed: the channel `smart` was missing, which the health check of admin reported

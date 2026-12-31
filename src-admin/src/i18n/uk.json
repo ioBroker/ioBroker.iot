@@ -135,6 +135,7 @@
     "Instance must be enabled": "Примірник має бути ввімкнено",
     "Instance must run to deliver the data": "Екземпляр повинен запуститися, щоб доставити дані",
     "Invalid object": "Недійсний об'єкт",
+    "Inverted (0% = open, 100% = closed)": "Інвертовано (0% = відкрито, 100% = закрито)",
     "Language": "Мова",
     "Light": "світло",
     "List of devices to print out, e.g. to give all device names to your partner.": "Список пристроїв для друку, напр. щоб надати назви всіх пристроїв вашому партнеру.",

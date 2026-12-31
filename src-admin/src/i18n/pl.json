@@ -135,6 +135,7 @@
     "Instance must be enabled": "Instancja musi być włączona",
     "Instance must run to deliver the data": "Instancja musi zostać uruchomiona w celu dostarczenia danych",
     "Invalid object": "Nieprawidłowy obiekt",
+    "Inverted (0% = open, 100% = closed)": "Odwrócone (0% = otwarte, 100% = zamknięte)",
     "Language": "Język",
     "Light": "Światło",
     "List of devices to print out, e.g. to give all device names to your partner.": "Lista urządzeń do wydrukowania, np. aby podać wszystkie nazwy urządzeń swojemu partnerowi.",
