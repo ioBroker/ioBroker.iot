@@ -135,6 +135,7 @@
     "Instance must be enabled": "Экземпляр должен быть включен",
     "Instance must run to deliver the data": "Драйвер должен быть запущен, что бы отобразить данные",
     "Invalid object": "Недействительный объект",
+    "Inverted (0% = open, 100% = closed)": "Инвертировано (0% = открыто, 100% = закрыто)",
     "Language": "Язык",
     "Light": "Свет",
     "List of devices to print out, e.g. to give all device names to your partner.": "Список устройств для распечатки, например, что бы показать все названия устройств вашему партнеру/партнёрше.",

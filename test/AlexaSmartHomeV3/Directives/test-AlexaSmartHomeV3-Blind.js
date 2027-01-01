@@ -1,5 +1,6 @@
 const assert = require('assert');
 const helpers = require('../helpers');
+const Controls = require('../../../build/lib/AlexaSmartHomeV3/Controls').default;
 const DeviceManager = require('../../../build/lib/AlexaSmartHomeV3/DeviceManager').default;
 const Device = require('../../../build/lib/AlexaSmartHomeV3/Device').default;
 const AdapterProvider = require('../../../build/lib/AlexaSmartHomeV3/Helpers/AdapterProvider').default;
@@ -169,6 +170,105 @@ describe('AlexaSmartHomeV3 - Blind', function () {
                     ['Range.Value', 200],
                 ],
             );
+        });
+    });
+
+    // 0 % = open, 100 % = closed (#1335)
+    describe('Inverted', function () {
+        const stateId = 'alias.0.Wohnzimmer.Blinds.SET';
+
+        function blindConfig(stateSmartName, channelSmartName) {
+            const config = JSON.parse(JSON.stringify(require('../Resources/blinds.json')));
+            config.type = 'blind';
+            config.states[0].smartName = stateSmartName;
+            config.object.common.smartName = channelSmartName;
+            return config;
+        }
+
+        function actionValue(blind, action) {
+            const { actionMappings } = blind.supported[0].alexaResponse.semantics;
+            return actionMappings.find(m => m.actions.includes(action)).directive.payload.rangeValue;
+        }
+
+        it('reads the option from the smart name of the state or of the channel', function () {
+            const cases = [
+                [{ de: 'Rollo', inverted: true }, undefined, true],
+                [undefined, { de: 'Rollo', inverted: true }, true],
+                [{ smartType: 'blind' }, { de: 'Rollo', inverted: true }, true],
+                [{ inverted: false }, { de: 'Rollo', inverted: true }, false],
+                [{ de: 'Rollo' }, undefined, false],
+                ['Rollo', undefined, false],
+                [null, false, false],
+                [undefined, undefined, false],
+            ];
+            for (const [stateSmartName, channelSmartName, expected] of cases) {
+                const blind = new Controls.Blind(blindConfig(stateSmartName, channelSmartName));
+                assert.equal(blind.inverted, expected, JSON.stringify([stateSmartName, channelSmartName]));
+            }
+        });
+
+        it('swaps the semantics, but not the range', function () {
+            const blind = new Controls.Blind(blindConfig({ inverted: true }));
+            assert.equal(actionValue(blind, 'Alexa.Actions.Close'), 100);
+            assert.equal(actionValue(blind, 'Alexa.Actions.Lower'), 100);
+            assert.equal(actionValue(blind, 'Alexa.Actions.Open'), 0);
+            assert.equal(actionValue(blind, 'Alexa.Actions.Raise'), 0);
+            assert.deepEqual(blind.supported[0].alexaResponse.configuration.supportedRange, {
+                minimumValue: 0,
+                maximumValue: 100,
+                precision: 1,
+            });
+        });
+
+        const cases = [
+            ['set to 30 %', 80, 'SetRangeValue', { rangeValue: 30 }, 30],
+            ['lower by 10 %', 30, 'AdjustRangeValue', { rangeValueDelta: -10, rangeValueDeltaDefault: false }, 40],
+            ['raise by 10 %', 40, 'AdjustRangeValue', { rangeValueDelta: 10, rangeValueDeltaDefault: false }, 30],
+            ['down without amount', 30, 'AdjustRangeValue', { rangeValueDelta: -1, rangeValueDeltaDefault: true }, 100],
+            ['up without amount', 30, 'AdjustRangeValue', { rangeValueDelta: 1, rangeValueDeltaDefault: true }, 0],
+            ['all the way down', 30, 'AdjustRangeValue', { rangeValueDelta: -100, rangeValueDeltaDefault: false }, 100],
+        ];
+
+        for (const [title, start, name, payload, expected] of cases) {
+            it(`${title}: ${start} -> ${expected}`, async function () {
+                await AdapterProvider.get().setForeignStateAsync(stateId, start);
+                const manager = new DeviceManager();
+                manager.addDevice(
+                    new Device({
+                        id: endpointId,
+                        friendlyName: 'inverted-blind',
+                        controls: [new Controls.Blind(blindConfig({ inverted: true }))],
+                    }),
+                );
+                const event = rangeControllerRequest(name, { ...payload });
+
+                const response = await manager.handleAlexaEvent(event);
+                assert.equal(response.context.properties[0].value, expected, 'Value!');
+                const state = await AdapterProvider.get().getForeignStateAsync(stateId);
+                assert.equal(state.val, expected, 'State!');
+                assert.deepEqual(event.directive.payload, payload, 'The event must not be modified');
+            });
+        }
+
+        it('warns about blinds with different directions in one device', function () {
+            const warnings = [];
+            const adapter = helpers.adapterMock();
+            adapter.log.warn = message => warnings.push(message);
+            const previous = AdapterProvider.get();
+            AdapterProvider.init(adapter);
+            try {
+                const manager = new DeviceManager();
+                const inverted = blindConfig({ inverted: true });
+                const normal = blindConfig({ de: 'Rollo' });
+                manager.toDevice({ friendlyName: 'Same', detectedControls: [inverted, inverted] });
+                assert.equal(warnings.length, 0);
+                manager.toDevice({ friendlyName: 'Mixed', detectedControls: [inverted, normal] });
+                assert.equal(warnings.length, 1);
+                assert.ok(warnings[0].includes('"Mixed"'));
+                assert.equal(manager.endpoints.length, 2);
+            } finally {
+                AdapterProvider.init(previous);
+            }
         });
     });
 });

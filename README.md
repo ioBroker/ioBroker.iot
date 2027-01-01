@@ -108,6 +108,14 @@ Example:
 
 You can select the behavior of ON command will come for the number state. The specific value can be selected, or the last non-zero value will be used.
 
+### Inverted blinds (Alexa)
+
+By default, 0% means closed and 100% means open for blinds. If your blind works the other way round (0% = open, 100% = closed), activate the option `Inverted (0% = open, 100% = closed)` of the blind in the Alexa devices tab.
+The percent values are not converted: only the commands like "open", "close", "up" and "down" use the opposite direction.
+
+-   Alexa must discover the devices again after the option was changed.
+-   If several blinds are combined in one Alexa device, all of them must have the same direction. Otherwise, the adapter writes a warning into the log.
+
 ### Write response to
 
 For every command, the text response will be generated. You can define here the Object ID, where this text must be written to. E.g. _sayit.0.tts.text_.
@@ -418,8 +426,11 @@ setState('iot.0.app.message', JSON.stringify({
 -->
 ## Changelog
 ### **WORK IN PROGRESS**
-- (@GermanBluefox) Presence sensors (device type `presence`, role `sensor.presence`) are offered to Alexa and Alisa as motion sensors
 - (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, only the master is connected to the cloud
+
+### 7.2.4 (2026-12-31)
+- (@GermanBluefox) Presence sensors (device type `presence`, role `sensor.presence`) are offered to Alexa and Alisa as motion sensors
+- (@GermanBluefox) Alexa: added the option `inverted` for blinds where 0% means open and 100% means closed (#1335)
 
 ### 7.2.3 (2026-12-23)
 - (@GermanBluefox) Fixed: the channel `smart` was missing, which the health check of admin reported
@@ -436,16 +447,13 @@ setState('iot.0.app.message', JSON.stringify({
 - (@GermanBluefox) Reports to the system health of admin 8.4: a license that ends soon or has ended, a rejected login and an account that another system uses
 - (@GermanBluefox) `app.title`, `app.expire` and `app.priority` are confirmed with `ack`, and messages to the app are sent also when the URL key cannot be read
 
-### 7.1.13 (2026-12-13)
-- (@GermanBluefox) Alisa: fixed discovery failing when one object produced several devices with the same id (#1321)
-
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
 ## License
 
 The MIT License (MIT)
 
-Copyright (c) 2018-2026 bluefox <dogafox@gmail.com>
+Copyright (c) 2018-2027 bluefox <dogafox@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -2,6 +2,7 @@ import Device from './Device';
 import * as Utils from './Helpers/Utils';
 import Directives from './Alexa/Directives';
 import Controls from './Controls';
+import Blind from './Controls/Blind';
 import type Control from './Controls/Control';
 import Logger from './Helpers/Logger';
 import AdapterProvider from './Helpers/AdapterProvider';
@@ -132,6 +133,14 @@ export default class DeviceManager {
         if (!controls.length) {
             // the controls are not supported yet...
             return;
+        }
+
+        // Alexa knows only one direction per device
+        const directions = new Set(controls.flatMap(item => (item instanceof Blind ? [item.inverted] : [])));
+        if (directions.size > 1) {
+            this.log.warn(
+                `Device "${options.friendlyName}" has blinds with and without the option "inverted". Open and close will not work correctly for all of them`,
+            );
         }
 
         // create and add a new device to the collected devices

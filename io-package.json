@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "iot",
-    "version": "7.2.3",
+    "version": "7.2.4",
     "news": {
+      "7.2.4": {
+        "en": "Presence sensors (device type `presence`, role `sensor.presence`) are offered to Alexa and Alisa as motion sensors\nAlexa: added the option `inverted` for blinds where 0% means open and 100% means closed (#1335)",
+        "de": "Präsenzmelder (Gerätetyp „Präsenz“, Rolle „Sensor.Präsenz“) werden Alexa und Alisa als Bewegungssensor angeboten\nAlexa: Option „invertiert“ für Rollos hinzugefügt. 0% heißt offen und 100% geschlossen (#1335)",
+        "ru": "Датчики присутствия (тип устройства «присутствие», роль «сенсор.присутствие») предлагаются Алексе и Алисе в качестве датчиков движения\nAlexa: добавлена опция «перевернутая» для жалюзи, где 0% означает «открыто», а 100% — закрыто (#1335)",
+        "pt": "Sensores de presença (tipo `presence`, role `sensor.presence`) são oferecidos à Alexa e Alisa como sensores de movimento\nAlexa: adicionou a opção “invertida” para persianas, onde 0% é aberto e 100% fechado (#1335)",
+        "nl": "Aanwezigheidssensoren (apparaattype `presence`, rol `sensor.presence`) worden aan Alexa en Alisa aangeboden als bewegingssensoren\nAlexa: de optie 'omgekeerd' toegevoegd voor jaloezieën waarbij 0% open en 100% gesloten betekent (#1335)",
+        "fr": "Les capteurs de présence (type d'appareil « présence », rôle « sensor.présence ») sont proposés à Alexa et Alisa en tant que détecteurs de mouvement\nAlexa : ajout de l'option « inversé » pour les stores où 0  %s ignifie ouvert et 100 % fermé (#1335)",
+        "it": "I sensori di presenza (tipo di dispositivo, ruolo, sensor.presence) sono offerti ad Alexa e Alisa\nAlexa: aggiunta l'opzione «invertita» per le tende dove 0% è aperto e 100% chiuso (#1335)",
+        "es": "Alexa y Alisa ofrecen sensores de presencia (tipo «presencia», función «sensor.presencia») como sensores de movimiento\nAlexa: ha añadido la opción «invertida» para las persianas, donde 0% está abierta y 100% cerrada (#1335)",
+        "pl": "Czujniki obecności (typ urządzenia „obecność”, rola „sensor.obecność”) są oferowane Alexie i Alisie jako czujniki ruchu\nAlexa: dodano opcję „odwrócono” dla żaluzji, gdzie 0% oznacza otwarte, a 100% oznacza zamknięte (#1335)",
+        "uk": "Датчики присутності (тип пристрою `присутність`, роль `датчик.присутність`) пропонуються Алексі та Алісі як датчики руху\nAlexa: додано опцію `інвертовани` для жалюзі, де 0% означає відкрите, а 100% означає закрите (#1335)",
+        "zh-cn": "存在传感器（设备类型 “presence”、角色 “sensor.presence”）作为运动传感器提供给 Alexa 和 Alisa\nAlexa：为百叶窗添加了 “倒置” 选项，其中 0% 表示打开，100% 表示关闭 (#1335)"
+      },
       "7.2.3": {
         "en": "Fixed: the channel `smart` was missing, which the health check of admin reported\nUpdated packages",
         "de": "Behoben: Der Kanal `smart` fehlte, was der Health-Check von admin gemeldet hat\nPakete aktualisiert",
@@ -80,19 +93,6 @@
         "pl": "Wybrana karta w ustawieniach jest ponownie widoczna z nowoczesnym lekkim motywem administratora\nZaktualizowane pakiety\nadmin pokazuje, których stanów używają Alexa, Google Home i Alice (wiadomość `GetStateUsages`)",
         "uk": "Вибрана вкладка в налаштуваннях знову видно з сучасною світлою темою admin\nОновлені пакети\nадміністратор показує, які стани використовують Alexa, Google Home та Alice (повідомлення `getStateUsages`)",
         "zh-cn": "使用管理员的现代浅色主题，可以再次看到设置中的选定选项卡\n更新的软件包\n管理员显示 Alexa、Google Home 和 Alice 使用哪些状态（消息 `getStateUsages`）"
-      },
-      "7.1.11": {
-        "en": "A license that has ended is not reported as \"about to expire\" anymore, but as expired",
-        "de": "Eine abgelaufene Lizenz wird nicht mehr als „läuft bald ab“, sondern als abgelaufen gemeldet",
-        "ru": "Истёкшая лицензия больше не отображается как «скоро истекает», а как истёкшая",
-        "pt": "Uma licença que terminou já não é indicada como «prestes a expirar», mas como expirada",
-        "nl": "Een licentie die is afgelopen, wordt niet meer als „bijna verlopen” gerapporteerd, maar als verlopen",
-        "fr": "Une licence expirée n'est plus signalée comme « sur le point d'expirer », mais comme expirée",
-        "it": "Una licenza scaduta non viene più indicata come «in scadenza», ma scaduta",
-        "es": "Una licencia caducada ya no aparece como «a punto de caducar», sino como caducada",
-        "pl": "Licencja, która wygasła, nie jest już zgłaszana jako „wkrótce wygaśnie”, ale jako wygasła",
-        "uk": "Ліцензія, що закінчилася, більше не позначається як «скоро закінчується», а як закінчена",
-        "zh-cn": "已过期的许可证不会再报告为 “即将到期”，而是报告为已过期"
       }
     },
     "messages": [

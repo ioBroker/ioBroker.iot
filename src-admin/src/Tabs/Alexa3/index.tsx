@@ -78,6 +78,7 @@ import {
     renderDevTypes,
     type UpdateSmartNameOptions,
     findDeviceForState,
+    updateInverted,
 } from './utils';
 import SmartNameManageDialog from './SmartNameManageDialog';
 
@@ -903,6 +904,27 @@ export default class Alexa3SmartNames extends Component<Alexa3SmartNamesProps, A
         return <div style={styles.selectType} />;
     }
 
+    renderInverted(control: AlexaSH3ControlDescription): React.JSX.Element | null {
+        if (control.type !== 'Blind') {
+            return null;
+        }
+        const state = takeIdForSmartName(control);
+
+        return (
+            <FormControlLabel
+                label={I18n.t('Inverted (0% = open, 100% = closed)')}
+                control={
+                    <Checkbox
+                        checked={!!(state?.smartName as SmartNameObject)?.inverted}
+                        onChange={(_e, inverted) =>
+                            state?.id && this.onParamsChange(state.id, undefined, undefined, inverted)
+                        }
+                    />
+                }
+            />
+        );
+    }
+
     renderNoMagic(control: AlexaSH3ControlDescription, dev: AlexaSH3DeviceDescription): React.JSX.Element {
         // Do not show it by autoDetected devices
         if (dev.autoDetected) {
@@ -964,7 +986,7 @@ export default class Alexa3SmartNames extends Component<Alexa3SmartNamesProps, A
         );
     }
 
-    onParamsChange(id: string, byON: string | undefined, type?: Types | null): void {
+    onParamsChange(id: string, byON: string | undefined, type?: Types | null, inverted?: boolean): void {
         this.addChanged(id, () =>
             this.props.socket
                 .getObject(id)
@@ -977,6 +999,13 @@ export default class Alexa3SmartNames extends Component<Alexa3SmartNamesProps, A
                             instanceId: this.namespace,
                             noCommon: this.props.native.noCommon,
                         });
+                        if (inverted !== undefined) {
+                            updateInverted(obj as ioBroker.StateObject, inverted, {
+                                instanceId: this.namespace,
+                                noCommon: this.props.native.noCommon,
+                                language: this.language,
+                            });
+                        }
                         if (this.state.lastChanged !== id) {
                             this.setState({ lastChanged: id });
                             this.timerChanged && clearTimeout(this.timerChanged);
@@ -1254,6 +1283,7 @@ export default class Alexa3SmartNames extends Component<Alexa3SmartNamesProps, A
                         </div>
                     </div>
                     <div style={styles.devLineActions}>{renderChannelActions(control)}</div>
+                    {this.renderInverted(control)}
                     {this.renderNoMagic(control, dev)}
                     {this.renderSelectByOn(control)}
                     {this.renderSelectType(control, dev)}
