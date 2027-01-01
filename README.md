@@ -428,7 +428,7 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 7.3.0 (2027-01-01)
 - (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, only the master is connected to the cloud
 - (@Voodoo2man) Added missing parent folders for explicitly allowed nested custom services without changing state IDs
 - (@GermanBluefox) Custom skill: the answer of a fast script is no longer lost. Alexa said from time to time "Processing of ... is not possible" although the script answered (#675)
@@ -453,10 +453,6 @@ setState('iot.0.app.message', JSON.stringify({
 
 ### 7.2.1 (2026-12-18)
 - (@GermanBluefox) The adapter does not crash anymore if the DNS name of the cloud cannot be resolved during an internet outage (#1325)
-
-### 7.2.0 (2026-12-17)
-- (@GermanBluefox) Reports to the system health of admin 8.4: a license that ends soon or has ended, a rejected login and an account that another system uses
-- (@GermanBluefox) `app.title`, `app.expire` and `app.priority` are confirmed with `ack`, and messages to the app are sent also when the URL key cannot be read
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
