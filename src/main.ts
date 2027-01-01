@@ -434,7 +434,8 @@ class IotAdapter extends Adapter {
                 }
             },
             ready: () =>
-                this.main()
+                this.waitUntilActive()
+                    .then(() => this.main())
                     .then(() => {})
                     .catch(error => {
                         this.log.error(`Error in main: ${error.toString()}`);
@@ -1792,6 +1793,14 @@ class IotAdapter extends Adapter {
             }
         }
         return { login: data.login || this.login, password: data.pass || this.password, subscribe: false };
+    }
+
+    /**
+     * On the slave of a redundant pair everything is loaded, but only the master connects to the cloud: a second
+     * connection with the same client ID closes the first one. Without a pair there is nothing to wait for
+     */
+    private async waitUntilActive(): Promise<void> {
+        await (this as { redundancy?: { whenActive?: () => Promise<void> } }).redundancy?.whenActive?.();
     }
 
     async main(): Promise<void> {
