@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import SVG from 'react-inlinesvg';
 
 import {
     Accordion,
@@ -1264,19 +1263,10 @@ export default class Alexa3SmartNames extends Component<Alexa3SmartNamesProps, A
                         <div style={styles.devSubLineName2}>
                             <div style={styles.devSubLineName2Div}>
                                 {controlProps.icon ? (
-                                    controlProps.icon.startsWith('data:image/svg') ? (
-                                        <SVG
-                                            style={styles.devSubLineName2Icon}
-                                            src={controlProps.icon}
-                                            width={20}
-                                            height={20}
-                                        />
-                                    ) : (
-                                        <ARIcon
-                                            src={controlProps.icon}
-                                            style={{ ...styles.devSubLineName2Icon, width: 20, height: 20 }}
-                                        />
-                                    )
+                                    <ARIcon
+                                        src={controlProps.icon}
+                                        style={{ ...styles.devSubLineName2Icon, width: 20, height: 20 }}
+                                    />
                                 ) : null}
                                 {controlProps.name}
                             </div>

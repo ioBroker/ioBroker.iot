@@ -3,13 +3,13 @@
 {
     "compilerOptions": {
         "module": "esnext",
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         // check JS files
         "allowJs": true,
         // This is necessary for the automatic typing of the adapter config
         "resolveJsonModule": true,
-        // If you want to disable the stricter type checks (not recommended), uncomment the following line
-        // "strict": false,
+        // TypeScript 6 switches it on by default
+        "strict": false,
         // And enable some of those features for more fine-grained control
         "strictNullChecks": true,
         // "strictPropertyInitialization": true,
@@ -18,7 +18,6 @@
         // "noUnusedParameters": true,
         "useUnknownInCatchVariables": false,
         "target": "ES2022",
-        "baseUrl": "./",
         "allowSyntheticDefaultImports": true,
         "checkJs": false,
         "noEmit": false,
@@ -30,7 +29,7 @@
         "verbatimModuleSyntax": true,
         "lib": ["es2018", "DOM"],
         "jsx": "react",
-        "types": ["@iobroker/types"]
+        "types": ["@iobroker/types", "vite/client"]
     },
     "include": ["./src/**/*.ts", "./src/**/*.d.ts", "./src/**/*.tsx", "./src/**/*.json", "./src/**/*.css"],
     "exclude": ["**/node_modules", "**/dist"]

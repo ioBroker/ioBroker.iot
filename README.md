@@ -434,6 +434,7 @@ setState('iot.0.app.message', JSON.stringify({
 - (@GermanBluefox) Custom skill: the answer of a fast script is no longer lost. Alexa said from time to time "Processing of ... is not possible" although the script answered (#675)
 - (@GermanBluefox) Custom skill: `smart.lastCommandObj` contains `personId` if Alexa recognized the voice of the speaker (#83)
 - (@GermanBluefox) The very first request to a new custom service is answered with `Ok` and not with the error `Unknown message type`
+- (@GermanBluefox) Security: SVG icons of objects cannot run scripts in the settings of the adapter anymore
 - (@GermanBluefox) Corrected translations
 - (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
 - (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
