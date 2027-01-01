@@ -311,6 +311,7 @@ The adapter will provide the details in two states with different detail level
     -   `sessionId` contains a sessionId of the Skill session, should be the same if multiple commands were spoken, delivered by Amazon, will be empty string if not provided
     -   `userId` contains a userId from the device owner (or maybe later the user that was interacting with the skill), delivered by Amazon, will be empty string if not provided
     -   `userName` contains a mapped username you can configure in iot admin UI for collected userIds
+    -   `personId` contains the ID of the person who speaks, if Alexa recognized the voice, otherwise it is missing
     -   `lastResponse` contains the last text spoken by Alexa in the same session, e.g. the text from `Starte Dialog mit ...` or the response set via `smart.lastResponse`; empty string for a new session
 
 More details on how the words are detected and what type of queries the Alexa Custom Skill differentiates, please check https://forum.iobroker.net/viewtopic.php?f=37&t=17452 .
@@ -430,6 +431,12 @@ setState('iot.0.app.message', JSON.stringify({
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, only the master is connected to the cloud
 - (@Voodoo2man) Added missing parent folders for explicitly allowed nested custom services without changing state IDs
+- (@GermanBluefox) Custom skill: the answer of a fast script is no longer lost. Alexa said from time to time "Processing of ... is not possible" although the script answered (#675)
+- (@GermanBluefox) Custom skill: `smart.lastCommandObj` contains `personId` if Alexa recognized the voice of the speaker (#83)
+- (@GermanBluefox) The very first request to a new custom service is answered with `Ok` and not with the error `Unknown message type`
+- (@GermanBluefox) Corrected translations
+- (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
+- (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
 
 ### 7.2.4 (2026-12-31)
 - (@GermanBluefox) Presence sensors (device type `presence`, role `sensor.presence`) are offered to Alexa and Alisa as motion sensors

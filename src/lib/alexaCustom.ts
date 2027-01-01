@@ -446,22 +446,19 @@ export default class AlexaCustom {
         const sessionId = request.session?.sessionId || '';
         const requestId = request.request?.requestId || '';
 
-        if (this.openSessions[sessionId]) {
-            this.openSessions[sessionId].lastResponse = text;
+        // the session could be closed by the user in the meantime
+        const session = this.openSessions[sessionId];
+        if (session) {
+            session.lastResponse = text;
+            if (session.responseTimer) {
+                clearTimeout(session.responseTimer);
+                session.responseTimer = null;
+            }
+            session.callback = null;
+            session.request = null;
         }
 
-        if (this.openSessions[sessionId].responseTimer) {
-            clearTimeout(this.openSessions[sessionId].responseTimer);
-            this.openSessions[sessionId].responseTimer = null;
-        }
-
-        this.openSessions[sessionId].callback = null;
-        this.openSessions[sessionId].request = null;
-
-        const isV2Skill =
-            this.openSessions[sessionId].isV2Skill !== undefined
-                ? this.openSessions[sessionId].isV2Skill
-                : !!request.customSkillV2;
+        const isV2Skill = session?.isV2Skill !== undefined ? session.isV2Skill : !!request.customSkillV2;
         if (isV2Skill) {
             callback(this.#getResponseV2(text, null, requestId, shouldEndSession));
         } else {
@@ -777,6 +774,8 @@ export default class AlexaCustom {
                 const deviceRoom = this.knownDevices[deviceId] ? this.knownDevices[deviceId].room : undefined;
                 const userId = request?.session?.user?.userId ? request.session.user.userId : '';
                 const userName = this.knownUsers[userId] ? this.knownUsers[userId].name : undefined;
+                // who speaks: only if the voice was recognized by Alexa
+                const personId = request?.context?.System?.person?.personId;
                 const commandObj = {
                     words: texts,
                     intent: intent,
@@ -785,6 +784,7 @@ export default class AlexaCustom {
                     sessionId,
                     userId,
                     userName,
+                    personId,
                     lastResponse: this.openSessions[sessionId]?.lastResponse || '',
                 };
 
@@ -800,77 +800,90 @@ export default class AlexaCustom {
                 text = `${intent} ${text}`;
                 text = text.trim();
 
+                let textTimeout: string;
+                if (this.lang === 'en') {
+                    textTimeout = `Processing of ${text} is not possible!`;
+                } else if (this.lang === 'ru') {
+                    textTimeout = `Обработка ${text} не возможна!`;
+                } else {
+                    textTimeout = `Die Verarbeitung von ${text} ist nicht möglich!`;
+                }
+
+                const text2command = intent ? text2commandInstance(this.config.text2command) : undefined;
+                const text2commandAlive =
+                    !!text2command &&
+                    !!(await this.adapter.getForeignStateAsync(`system.adapter.text2command.${text2command}.alive`))
+                        ?.val;
+
+                // A script can answer faster than the command below is confirmed as written. So be ready for the
+                // answer before the command is published, else the answer is lost (#675)
+                let answer: Promise<AlexaCustomResponse> | null = null;
+                let startTimer = (): void => {};
+                if (intent && !text2commandAlive) {
+                    const session = this.openSessions[sessionId];
+                    answer = new Promise<AlexaCustomResponse>(resolve => {
+                        startTimer = (): void => {
+                            session.responseTimer && clearTimeout(session.responseTimer);
+                            session.responseTimer = setTimeout(
+                                () => this.processAfter(request, textTimeout, true, resolve),
+                                200,
+                            );
+                        };
+                        session.callback = resolve;
+                        session.request = request;
+                        startTimer();
+                    });
+                }
+
                 await this.adapter.setStateAsync('smart.lastCommand', text, true);
                 await this.adapter.setStateAsync('smart.lastCommandObj', JSON.stringify(commandObj), true);
 
                 this.adapter.log.debug(`${intent}: ${textsLog.join(', ')}`);
 
+                if (answer) {
+                    // the script has the whole time from now on, if it did not answer yet
+                    if (this.openSessions[sessionId]?.callback) {
+                        startTimer();
+                    }
+                    return answer;
+                }
+
                 if (intent) {
-                    let textTimeout;
-                    if (this.lang === 'en') {
-                        textTimeout = `Processing of ${text} is not possible!`;
-                    } else if (this.lang === 'ru') {
-                        textTimeout = `Обработка ${text} не возможна!`;
-                    } else {
-                        textTimeout = `Die Verarbeitung von ${text} ist nicht möglich!`;
-                    }
+                    return new Promise<AlexaCustomResponse>(
+                        (resolve: ((response: AlexaCustomResponse) => void) | null): void => {
+                            const session = this.openSessions[sessionId];
+                            session.responseTimer = setTimeout(() => {
+                                session.responseTimer = null;
+                                if (resolve) {
+                                    this.processAfter(request, textTimeout, true, resolve);
+                                    resolve = null;
+                                }
+                            }, 1000);
 
-                    const text2command = text2commandInstance(this.config.text2command);
-                    if (text2command) {
-                        const state = await this.adapter.getForeignStateAsync(
-                            `system.adapter.text2command.${text2command}.alive`,
-                        );
-                        if (state?.val) {
-                            return new Promise<AlexaCustomResponse>(
-                                (resolve: ((response: AlexaCustomResponse) => void) | null): void => {
-                                    this.openSessions[sessionId].responseTimer = setTimeout(() => {
-                                        this.openSessions[sessionId].responseTimer = null;
-                                        if (resolve) {
-                                            this.processAfter(request, textTimeout, true, resolve);
-                                            resolve = null;
-                                        }
-                                    }, 1000);
+                            if (this.config.language) {
+                                text = `${this.config.language};${text}`;
+                            }
 
-                                    if (this.config.language) {
-                                        text = `${this.config.language};${text}`;
-                                    }
+                            this.adapter.sendTo(`text2command.${text2command}`, text, result => {
+                                const typedResult: {
+                                    response: string;
+                                } = result;
+                                if (this.openSessions[sessionId]?.responseTimer) {
+                                    clearTimeout(this.openSessions[sessionId].responseTimer);
+                                    this.openSessions[sessionId].responseTimer = null;
+                                }
+                                const regExp = new RegExp(`"${intent.toLowerCase()}\\s`);
+                                typedResult.response = typedResult.response.replace(/^\w\w;/, '').replace(regExp, '"');
+                                this.adapter.log.debug(`Response from text2command: ${typedResult.response}`);
 
-                                    this.adapter.sendTo(`text2command.${text2command}`, text, result => {
-                                        const typedResult: {
-                                            response: string;
-                                        } = result as any;
-                                        if (this.openSessions[sessionId].responseTimer) {
-                                            clearTimeout(this.openSessions[sessionId].responseTimer);
-                                            this.openSessions[sessionId].responseTimer = null;
-                                        }
-                                        const regExp = new RegExp(`"${intent.toLowerCase()}\\s`);
-                                        typedResult.response = typedResult.response
-                                            .replace(/^\w\w;/, '')
-                                            .replace(regExp, '"');
-                                        this.adapter.log.debug(`Response from text2command: ${typedResult.response}`);
-
-                                        void this.adapter.setState('smart.lastResponse', typedResult.response, true);
-                                        if (resolve) {
-                                            resolve(getResponse(typedResult.response, null, requestId, true));
-                                            resolve = null;
-                                        }
-                                    });
-                                },
-                            );
-                        }
-                    }
-
-                    return new Promise(resolve => {
-                        this.openSessions[sessionId].responseTimer &&
-                            clearTimeout(this.openSessions[sessionId].responseTimer);
-                        this.openSessions[sessionId].callback = resolve;
-                        this.openSessions[sessionId].request = request;
-
-                        this.openSessions[sessionId].responseTimer = setTimeout(
-                            () => this.processAfter(request, textTimeout, true, resolve),
-                            200,
-                        );
-                    });
+                                void this.adapter.setState('smart.lastResponse', typedResult.response, true);
+                                if (resolve) {
+                                    resolve(getResponse(typedResult.response, null, requestId, true));
+                                    resolve = null;
+                                }
+                            });
+                        },
+                    );
                 }
                 if (this.lang === 'en') {
                     return getResponse('I did not understand the question!', null, requestId);

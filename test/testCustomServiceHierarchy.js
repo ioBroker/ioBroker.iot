@@ -164,7 +164,8 @@ describe('Custom service adapter entry points', () => {
 
     it('creates ancestors on the first request before creating and writing the service state', async () => {
         const adapter = createAdapter();
-        await adapter.processMessage(`custom_${service}`, 'payload');
+        const response = await adapter.processMessage(`custom_${service}`, 'payload');
+        assert.deepEqual(response, { result: 'Ok' });
         assert.deepEqual(adapter.created, [id, `${id}.group`, `${id}.group.event`]);
         assert.equal(adapter.objects[`${id}.group.event`].type, 'state');
         assert.deepEqual(adapter.states[`${id}.group.event`], { val: 'payload', ack: true });

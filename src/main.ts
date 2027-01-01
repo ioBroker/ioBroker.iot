@@ -1271,6 +1271,7 @@ class IotAdapter extends Adapter {
                                 return { error: `Custom service ${_type} has no state object` };
                             }
                             await this.setStateAsync(`services.custom_${_type}`, request, true);
+                            return { result: 'Ok' };
                         } catch (err) {
                             this.log.error(`Cannot control .services.custom_${_type}: ${JSON.stringify(err)}`);
                             return { error: err };
