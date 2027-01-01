@@ -14,7 +14,10 @@ updates:
     open-pull-requests-limit: 15
 
   - package-ecosystem: 'npm'
-    directory: '/'
+    directories:
+      - '/'
+      - '/src-admin'
+      - '/src-rules'
     schedule:
       interval: 'cron'
       timezone: 'Europe/Berlin'
@@ -27,14 +30,3 @@ updates:
       - dependency-name: '@types/node'
         update-types:
           - 'version-update:semver-major'
-
-  - package-ecosystem: 'npm'
-    directory: '/src'
-    schedule:
-      interval: 'cron'
-      timezone: 'Europe/Berlin'
-      cronjob: '50 1 14 * *'
-    open-pull-requests-limit: 20
-    versioning-strategy: 'increase'
-    cooldown:
-      default-days: 7

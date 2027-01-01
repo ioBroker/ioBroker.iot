@@ -207,7 +207,7 @@ export default class SmartNameManageDialog extends Component<SmartNameManageDial
                                                                 return;
                                                             }
                                                             // extract smartName info
-                                                            if (e.target.value === 'reset') {
+                                                            if ((e.target.value as string) === 'reset') {
                                                                 Utils.removeSmartName(
                                                                     obj as ioBroker.StateObject,
                                                                     this.props.namespace,

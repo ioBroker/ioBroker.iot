@@ -280,7 +280,7 @@ async function _readInstanceConfig(
     isTab: boolean,
     configs: InstanceDescription[],
 ): Promise<void> {
-    const obj = await adapter.getForeignObjectAsync(`system.adapter.${id}`, { user });
+    const obj = await adapter.getForeignObjectAsync(`system.adapter.${id}`, { user: user as ioBroker.ObjectIDs.User });
     if (obj?.common) {
         const instance = id.split('.').pop();
         const config: InstanceDescription = {

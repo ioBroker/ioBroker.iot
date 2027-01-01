@@ -24,6 +24,7 @@ export default [
     {
         ignores: [
             'build/**/*',
+            'tmp/**/*',
             'src/lib/**/*.js',
             'admin/**/*',
             'test/**/*',
