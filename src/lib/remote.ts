@@ -159,6 +159,14 @@ export type SOCKET_TRUNK = {
     d: SOCKET_PAYLOAD;
 };
 
+/** Content of a file for the cloud. A file without content is handled by the caller like a file that does not exist */
+function toBase64(file: string | Buffer | null): string {
+    if (file === null || file === undefined) {
+        throw new Error('Not exists');
+    }
+    return Buffer.from(file).toString('base64');
+}
+
 export default class RemoteAccess {
     private readonly adapter: IotAdapter;
     private device: DeviceModule | null = null;
@@ -1047,7 +1055,7 @@ export default class RemoteAccess {
 
         return this.adapter
             .readFileAsync(`${adapterName}.admin`, fileName)
-            .then(data => ({ file: Buffer.from(data.file).toString('base64'), mimeType: data.mimeType as string }))
+            .then(data => ({ file: toBase64(data.file), mimeType: data.mimeType as string }))
             .catch(async (): Promise<SOCKET_MESSAGE | { file: string; mimeType: string }> => {
                 const adminUrl = await this._getAdminUrl();
                 if (adminUrl) {
@@ -1303,8 +1311,7 @@ export default class RemoteAccess {
                         this.adapter
                             .readFileAsync(_adapter, parts.join('/'))
                             .then(data => {
-                                data.file = Buffer.from(data.file).toString('base64');
-                                return data as { file: string; mimeType: string };
+                                return { file: toBase64(data.file), mimeType: data.mimeType as string };
                             })
                             .catch(async (): Promise<SOCKET_MESSAGE | { file: string; mimeType: string }> => {
                                 const adminUrl = isAdminPage ? await this._getAdminUrl() : '';
