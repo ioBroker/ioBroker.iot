@@ -250,6 +250,8 @@ If you set in the settings the field teh "White list for services" the name `cus
 
 You may write "\*" in the white list and all services will be allowed.
 
+For explicitly listed custom service names containing dots (for example `example.group.event`), the adapter creates missing parent folders on startup and before creating a new service state, while preserving the existing state IDs and values. If a parent folder was deleted manually, restart the adapter to restore it. Do not use a parent name as a service itself (for example `example` and `example.group.event`), because a state and a folder cannot use the same object ID. Existing conflicting objects are not replaced, and missing folders are not added for wildcard whitelists because future requests could use a parent as a service. A request to an existing non-state object is rejected.
+
 Here you can find instructions on how to use it with [tasker](doc/tasker.md).
 
 IFTTT service is allowed only if an IFTTT key is set.
@@ -427,6 +429,7 @@ setState('iot.0.app.message', JSON.stringify({
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, only the master is connected to the cloud
+- (@Voodoo2man) Added missing parent folders for explicitly allowed nested custom services without changing state IDs
 
 ### 7.2.4 (2026-12-31)
 - (@GermanBluefox) Presence sensors (device type `presence`, role `sensor.presence`) are offered to Alexa and Alisa as motion sensors

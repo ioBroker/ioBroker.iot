@@ -20,6 +20,7 @@ import { MAX_IOT_MESSAGE_LENGTH, packMessage } from './lib/iotMessage';
 import { licenseNotice } from './lib/licenseNotice';
 import { healthFindings } from './lib/health';
 import { confirmAppSetting, confirmAppSettings } from './lib/appSettings';
+import { ensureCustomServiceParents } from './lib/customServiceHierarchy';
 import {
     alexaDevices,
     alisaDevices,
@@ -1240,10 +1241,17 @@ class IotAdapter extends Adapter {
                         obj = await this.getObjectAsync(`services.custom_${_type}`);
                     } catch (e) {
                         this.log.error(`Cannot get object services.custom_${_type}: ${e}`);
+                        return { error: `Cannot get custom service object ${_type}` };
                     }
 
+                    if (obj && obj.type !== 'state') {
+                        const error = `Custom service ${_type} conflicts with an existing ${obj.type} object`;
+                        this.log.warn(error);
+                        return { error };
+                    }
                     if (!obj) {
                         try {
+                            await ensureCustomServiceParents(this, _type, this.config.allowedServices);
                             await this.setObjectNotExistsAsync(`services.custom_${_type}`, {
                                 _id: `${this.namespace}.services.custom_${_type}`,
                                 type: 'state',
@@ -1256,6 +1264,12 @@ class IotAdapter extends Adapter {
                                 },
                                 native: {},
                             });
+                            // Another request or an object change may have created a different object while we
+                            // were creating the state. setObjectNotExists must not overwrite those objects.
+                            const created = await this.getObjectAsync(`services.custom_${_type}`);
+                            if (created?.type !== 'state') {
+                                return { error: `Custom service ${_type} has no state object` };
+                            }
                             await this.setStateAsync(`services.custom_${_type}`, request, true);
                         } catch (err) {
                             this.log.error(`Cannot control .services.custom_${_type}: ${JSON.stringify(err)}`);
@@ -1734,6 +1748,7 @@ class IotAdapter extends Adapter {
         // Create new states
         for (let s = 0; s < this.config.allowedServices.length; s++) {
             const type = this.config.allowedServices[s];
+            await ensureCustomServiceParents(this, type, this.config.allowedServices);
             if (type !== '*' && !states.rows.find(st => st.id === `${this.namespace}.services.custom_${type}`)) {
                 await this.setObjectNotExistsAsync(`services.custom_${type}`, {
                     _id: `${this.namespace}.services.custom_${type}`,
