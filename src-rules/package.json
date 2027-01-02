@@ -34,7 +34,7 @@
         "extends": "react-app"
     },
     "devDependencies": {
-        "typescript": "~6.0.3"
+        "typescript": "~7.1.2"
     },
     "overrides": {
         "undici": "^7.30.1",
