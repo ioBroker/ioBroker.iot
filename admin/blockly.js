@@ -4,15 +4,15 @@
 (() => {
   // src-blockly/i18n/de.json
   var de_default = {
-    ifttt_event: "event",
-    ifttt_iot: "Sende Text zu IFTTT über iot",
-    ifttt_log: "Loglevel",
-    ifttt_log_debug: "debug",
-    ifttt_log_error: "error",
-    ifttt_log_info: "info",
+    ifttt_event: "Ereignis",
+    ifttt_iot: "Text an IFTTT über IoT senden",
+    ifttt_log: "Log-Stufe",
+    ifttt_log_debug: "Debug",
+    ifttt_log_error: "Fehler",
+    ifttt_log_info: "Info",
     ifttt_log_none: "keins",
-    ifttt_log_warn: "warning",
-    ifttt_tooltip: "Sende zu IFTTT",
+    ifttt_log_warn: "Warnung",
+    ifttt_tooltip: "An IFTTT senden",
     ifttt_value1: "value1",
     ifttt_value2: "value2",
     ifttt_value3: "value3"
@@ -21,7 +21,7 @@
   // src-blockly/i18n/en.json
   var en_default = {
     ifttt_event: "event",
-    ifttt_iot: "Send text to IFTTT via iot",
+    ifttt_iot: "Send text to IFTTT via IoT",
     ifttt_log: "log level",
     ifttt_log_debug: "debug",
     ifttt_log_error: "error",
@@ -36,12 +36,12 @@
 
   // src-blockly/i18n/es.json
   var es_default = {
-    ifttt_event: "event",
-    ifttt_iot: "Enviar texto a IFTTT vía iot",
+    ifttt_event: "evento",
+    ifttt_iot: "Enviar texto a IFTTT mediante IoT",
     ifttt_log: "nivel de registro",
-    ifttt_log_debug: "depurar",
+    ifttt_log_debug: "debug",
     ifttt_log_error: "error",
-    ifttt_log_info: "información",
+    ifttt_log_info: "info",
     ifttt_log_none: "ninguno",
     ifttt_log_warn: "advertencia",
     ifttt_tooltip: "Enviar a IFTTT",
@@ -52,12 +52,12 @@
 
   // src-blockly/i18n/fr.json
   var fr_default = {
-    ifttt_event: "event",
-    ifttt_iot: "Envoyer un texte à IFTTT via iot",
+    ifttt_event: "événement",
+    ifttt_iot: "Envoyer un texte à IFTTT via IoT",
     ifttt_log: "niveau de journalisation",
-    ifttt_log_debug: "déboguer",
-    ifttt_log_error: "erreur",
-    ifttt_log_info: "infos",
+    ifttt_log_debug: "debug",
+    ifttt_log_error: "error",
+    ifttt_log_info: "info",
     ifttt_log_none: "aucun",
     ifttt_log_warn: "avertissement",
     ifttt_tooltip: "Envoyer à IFTTT",
@@ -68,14 +68,14 @@
 
   // src-blockly/i18n/it.json
   var it_default = {
-    ifttt_event: "event",
-    ifttt_iot: "Invia testo a IFTTT tramite iot",
-    ifttt_log: "livello di registro",
-    ifttt_log_debug: "eseguire il debug",
-    ifttt_log_error: "errore",
-    ifttt_log_info: "informazioni",
+    ifttt_event: "evento",
+    ifttt_iot: "Invia testo a IFTTT tramite IoT",
+    ifttt_log: "livello di log",
+    ifttt_log_debug: "debug",
+    ifttt_log_error: "error",
+    ifttt_log_info: "info",
     ifttt_log_none: "nessuno",
-    ifttt_log_warn: "avvertimento",
+    ifttt_log_warn: "avviso",
     ifttt_tooltip: "Invia a IFTTT",
     ifttt_value1: "value1",
     ifttt_value2: "value2",
@@ -84,15 +84,15 @@
 
   // src-blockly/i18n/nl.json
   var nl_default = {
-    ifttt_event: "event",
-    ifttt_iot: "Stuur tekst naar IFTTT via iot",
-    ifttt_log: "log-niveau",
-    ifttt_log_debug: "debuggen",
-    ifttt_log_error: "fout",
-    ifttt_log_info: "informatie",
+    ifttt_event: "gebeurtenis",
+    ifttt_iot: "Tekst via IoT naar IFTTT sturen",
+    ifttt_log: "logniveau",
+    ifttt_log_debug: "debug",
+    ifttt_log_error: "error",
+    ifttt_log_info: "info",
     ifttt_log_none: "geen",
     ifttt_log_warn: "waarschuwing",
-    ifttt_tooltip: "Verstuur naar IFTTT",
+    ifttt_tooltip: "Naar IFTTT sturen",
     ifttt_value1: "value1",
     ifttt_value2: "value2",
     ifttt_value3: "value3"
@@ -100,13 +100,13 @@
 
   // src-blockly/i18n/pl.json
   var pl_default = {
-    ifttt_event: "event",
-    ifttt_iot: "Wyślij tekst do IFTTT przez iot",
-    ifttt_log: "poziom dziennika",
-    ifttt_log_debug: "odpluskwić",
-    ifttt_log_error: "błąd",
-    ifttt_log_info: "informacje",
-    ifttt_log_none: "nic",
+    ifttt_event: "zdarzenie",
+    ifttt_iot: "Wyślij tekst do IFTTT przez IoT",
+    ifttt_log: "poziom logowania",
+    ifttt_log_debug: "debug",
+    ifttt_log_error: "error",
+    ifttt_log_info: "info",
+    ifttt_log_none: "brak",
     ifttt_log_warn: "ostrzeżenie",
     ifttt_tooltip: "Wyślij do IFTTT",
     ifttt_value1: "value1",
@@ -116,15 +116,15 @@
 
   // src-blockly/i18n/pt.json
   var pt_default = {
-    ifttt_event: "event",
-    ifttt_iot: "Enviar texto para IFTTT via iot",
-    ifttt_log: "nível de registro",
-    ifttt_log_debug: "depurar",
-    ifttt_log_error: "erro",
-    ifttt_log_info: "informações",
+    ifttt_event: "evento",
+    ifttt_iot: "Enviar texto ao IFTTT via IoT",
+    ifttt_log: "nível de log",
+    ifttt_log_debug: "debug",
+    ifttt_log_error: "error",
+    ifttt_log_info: "info",
     ifttt_log_none: "nenhum",
     ifttt_log_warn: "aviso",
-    ifttt_tooltip: "Enviar para IFTTT",
+    ifttt_tooltip: "Enviar ao IFTTT",
     ifttt_value1: "value1",
     ifttt_value2: "value2",
     ifttt_value3: "value3"
@@ -132,15 +132,15 @@
 
   // src-blockly/i18n/ru.json
   var ru_default = {
-    ifttt_event: "event",
-    ifttt_iot: "Послать текст в IFTTT через iot",
-    ifttt_log: "Протокол",
+    ifttt_event: "событие",
+    ifttt_iot: "Отправить текст в IFTTT через IoT",
+    ifttt_log: "уровень журнала",
     ifttt_log_debug: "debug",
-    ifttt_log_error: "ошибка",
-    ifttt_log_info: "инфо",
+    ifttt_log_error: "error",
+    ifttt_log_info: "info",
     ifttt_log_none: "нет",
     ifttt_log_warn: "warning",
-    ifttt_tooltip: "Послать в IFTTT",
+    ifttt_tooltip: "Отправить в IFTTT",
     ifttt_value1: "value1",
     ifttt_value2: "value2",
     ifttt_value3: "value3"
@@ -148,15 +148,15 @@
 
   // src-blockly/i18n/uk.json
   var uk_default = {
-    ifttt_event: "event",
-    ifttt_iot: "Надіслати текст в IFTTT через iot",
+    ifttt_event: "подія",
+    ifttt_iot: "Надіслати текст в IFTTT через IoT",
     ifttt_log: "рівень журналу",
-    ifttt_log_debug: "налагоджувати",
-    ifttt_log_error: "помилка",
-    ifttt_log_info: "інформація",
+    ifttt_log_debug: "debug",
+    ifttt_log_error: "error",
+    ifttt_log_info: "info",
     ifttt_log_none: "немає",
-    ifttt_log_warn: "УВАГА",
-    ifttt_tooltip: "Надіслати в IFTTT",
+    ifttt_log_warn: "попередження",
+    ifttt_tooltip: "Надіслати до IFTTT",
     ifttt_value1: "value1",
     ifttt_value2: "value2",
     ifttt_value3: "value3"
@@ -164,14 +164,14 @@
 
   // src-blockly/i18n/zh-cn.json
   var zh_cn_default = {
-    ifttt_event: "event",
-    ifttt_iot: "通过 iot 向 IFTTT 发送文本",
+    ifttt_event: "事件",
+    ifttt_iot: "通过 IoT 向 IFTTT 发送文本",
     ifttt_log: "日志级别",
-    ifttt_log_debug: "调试",
-    ifttt_log_error: "错误",
-    ifttt_log_info: "信息",
-    ifttt_log_none: "没有任何",
-    ifttt_log_warn: "警告",
+    ifttt_log_debug: "debug",
+    ifttt_log_error: "error",
+    ifttt_log_info: "info",
+    ifttt_log_none: "无",
+    ifttt_log_warn: "warning",
     ifttt_tooltip: "发送到 IFTTT",
     ifttt_value1: "value1",
     ifttt_value2: "value2",
