@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "iot",
-    "version": "7.3.0",
+    "version": "7.3.1",
     "news": {
+      "7.3.1": {
+        "en": "Revised all texts and the translations\nAlexa: fixed the color temperature for lights with the unit `mired` and the commands \"warmer\" and \"colder\" (#1344)",
+        "de": "Überarbeitet alle Texte und die Übersetzungen\nAlexa: Festlegen der Farbtemperatur für Lichter mit dem Gerät `mired` und den Befehlen \"wärmer\" und \"kalter\" (#1344)",
+        "ru": "Пересмотр всех текстов и переводов\nAlexa: фиксирует цветовую температуру для огней с блоком «запятнанный» и командами «теплый» и «холодный» (#1344)",
+        "pt": "Revisão de todos os textos e traduções\nAlexa: fixou a temperatura de cor para as luzes com a unidade `mired` e os comandos \"quente\" e \"mais frio\" (#1344)",
+        "nl": "Herzien alle teksten en vertalingen\nAlexa: vast de kleurtemperatuur voor de verlichting met de eenheid bespiegeld en de commando's \"warmer\" en \"kouder\" (#1344)",
+        "fr": "Révisé tous les textes et les traductions\nAlexa : fixe la température de couleur des lumières avec l'unité `mired` et les commandes \"warmer\" et \"colder\" (#1344)",
+        "it": "Rivisto tutti i testi e le traduzioni\nAlexa: fissa la temperatura di colore per le luci con l'unità `mired` e i comandi \"warmer\" e \"colder\" (#1344)",
+        "es": "Revisado todos los textos y las traducciones\nAlexa: fija la temperatura de color para las luces con la unidad `mirada' y los comandos \"warmer\" y \"colder\" (#1344)",
+        "pl": "Zmieniono wszystkie teksty i tłumaczenia\nAlexa: ustawił temperaturę kolorów świateł za pomocą urządzenia 'mired' oraz poleceń \"cieplej\" i \"chłodniej\" (# 1344)",
+        "uk": "Переглянуті всі тексти та переклади\nAlexa: фіксована кольорова температура для вогнів з блоком `mired` і команди \"теплий\" і \"холодний\" (#1344)",
+        "zh-cn": "订正所有案文和译文\nAlexa:用单位‘迷恋'和命令‘温暖'和‘冷'来固定灯光的颜色温度(#1344)"
+      },
       "7.3.0": {
         "en": "Redundant pair of js-controller: supports the mode `warm`, only the master is connected to the cloud\nAdded missing parent folders for nested custom services\nCustom skill: the answer of a fast script is no longer lost\nCustom skill: `smart.lastCommandObj` contains `personId` if Alexa recognized the voice\nThe first request to a new custom service is answered with `Ok`\nSecurity: SVG icons of objects cannot run scripts in the settings anymore\nCorrected translations\nUpdated packages (`@iobroker/adapter-core` 4.0)\nAdapter requires node.js >= 22.22.2 now",
         "de": "Redundantes Paar von js-controller: unterstützt den Modus `warm`, nur der Master ist mit der Cloud verbunden\nFehlende übergeordnete Ordner für verschachtelte eigene Dienste ergänzt\nCustom Skill: Die Antwort eines schnellen Skripts geht nicht mehr verloren\nCustom Skill: `smart.lastCommandObj` enthält `personId`, wenn Alexa die Stimme erkannt hat\nDie erste Anfrage an einen neuen eigenen Dienst wird mit `Ok` beantwortet\nSicherheit: SVG-Icons von Objekten können in den Einstellungen keine Skripte mehr ausführen\nÜbersetzungen korrigiert\nPakete aktualisiert (`@iobroker/adapter-core` 4.0)\nDer Adapter benötigt jetzt node.js >= 22.22.2",
@@ -80,19 +93,6 @@
         "pl": "Zgłasza do stanu systemu w admin 8.4: licencję, która wkrótce wygasa lub wygasła, odrzucone logowanie i konto używane przez inny system\n`app.title`, `app.expire` i `app.priority` są potwierdzane przez `ack`, a wiadomości do aplikacji są wysyłane także wtedy, gdy nie można odczytać klucza URL",
         "uk": "Повідомляє в перевірку стану системи admin 8.4: ліцензія незабаром закінчується або закінчилася, вхід відхилено, обліковий запис використовує інша система\n`app.title`, `app.expire` і `app.priority` підтверджуються з `ack`, а повідомлення в застосунок надсилаються й тоді, коли не вдається прочитати ключ URL",
         "zh-cn": "向 admin 8.4 的系统健康报告：许可证即将到期或已到期、登录被拒绝、账号被其他系统使用\n`app.title`、`app.expire` 和 `app.priority` 用 `ack` 确认，无法读取 URL 密钥时也会向应用发送消息"
-      },
-      "7.1.13": {
-        "en": "Alisa: fixed discovery failing when one object produced several devices with the same id (#1321)",
-        "de": "Alisa: Die Gerätesuche schlug fehl, wenn ein Objekt mehrere Geräte mit derselben ID erzeugte. Behoben (#1321)",
-        "ru": "Alisa: исправлена ошибка обнаружения, когда один объект создавал несколько устройств с одинаковым идентификатором (#1321)",
-        "pt": "Alisa: corrigida a falha na descoberta quando um objeto gerava vários dispositivos com o mesmo ID (#1321)",
-        "nl": "Alisa: fout bij het zoeken opgelost wanneer één object meerdere apparaten met dezelfde ID opleverde (#1321)",
-        "fr": "Alisa : correction de l'échec de la découverte lorsqu'un objet produisait plusieurs appareils avec le même ID (#1321)",
-        "it": "Alisa: corretto l'errore della ricerca quando un oggetto produceva più dispositivi con lo stesso ID (#1321)",
-        "es": "Alisa: corregido el fallo de la búsqueda cuando un objeto generaba varios dispositivos con el mismo ID (#1321)",
-        "pl": "Alisa: naprawiono błąd wykrywania, gdy jeden obiekt tworzył kilka urządzeń o tym samym ID (#1321)",
-        "uk": "Alisa: виправлено помилку виявлення, коли один об'єкт створив кілька пристроїв з однаковим ідентифікатором (#1321)",
-        "zh-cn": "Alisa：修复了当一个对象生成多个具有相同 ID 的设备时发现失败的问题 (#1321)"
       }
     },
     "messages": [

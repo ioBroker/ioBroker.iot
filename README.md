@@ -428,7 +428,7 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 7.3.1 (2027-01-02)
 - (@Apollon77) Revised all texts and the translations
 - (@GermanBluefox) Alexa: fixed the color temperature for lights with the unit `mired` and the commands "warmer" and "colder" (#1344)
 
@@ -454,9 +454,6 @@ setState('iot.0.app.message', JSON.stringify({
 ### 7.2.2 (2026-12-23)
 - (@GermanBluefox) The state `text2command.0.text` is no longer reported to admin as used when text2command is not installed
 - (@GermanBluefox) text2command set to disabled is no longer reported as usage of `text2command._.text` (#1323)
-
-### 7.2.1 (2026-12-18)
-- (@GermanBluefox) The adapter does not crash anymore if the DNS name of the cloud cannot be resolved during an internet outage (#1325)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

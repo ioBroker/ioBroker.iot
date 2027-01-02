@@ -511,6 +511,9 @@
 ### 0.1.4 (2018-09-26)
 
 -   (bluefox) Initial commit
+## 7.2.1 (2026-12-18)
+- (@GermanBluefox) The adapter does not crash anymore if the DNS name of the cloud cannot be resolved during an internet outage (#1325)
+
 ## 7.2.0 (2026-12-17)
 - (@GermanBluefox) Reports to the system health of admin 8.4: a license that ends soon or has ended, a rejected login and an account that another system uses
 - (@GermanBluefox) `app.title`, `app.expire` and `app.priority` are confirmed with `ack`, and messages to the app are sent also when the URL key cannot be read
