@@ -1,6 +1,6 @@
 {
     "ifttt_event": "event",
-    "ifttt_iot": "Send text to IFTTT via iot",
+    "ifttt_iot": "Send text to IFTTT via IoT",
     "ifttt_log": "log level",
     "ifttt_log_debug": "debug",
     "ifttt_log_error": "error",

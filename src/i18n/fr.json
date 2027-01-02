@@ -1,6 +1,6 @@
 {
   "Alice": "Alice",
-  "OFF": "DÉSACTIVÉ",
-  "ON": "SUR",
+  "OFF": "ARRÊT",
+  "ON": "MARCHE",
   "Services": "Services"
 }

@@ -1,9 +1,9 @@
 {
-    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "Você pode usar %s no texto para exibir o valor atual do acionador ou %id para exibir o ID do objeto acionado",
-    "Sends to ioBroker.visu": "Envia para ioBroker.visu",
+    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "No texto, é possível usar %s para o valor atual do gatilho e %id para o ID do objeto que disparou o gatilho",
+    "Sends to ioBroker.visu": "Envia para o ioBroker.visu",
     "ioBroker.visu": "ioBroker.visu",
     "Message:": "Mensagem:",
     "Title:": "Título:",
-    "Expire(sec):": "Expirar (seg):",
+    "Expire(sec):": "Expira após (s):",
     "Priority": "Prioridade"
 }
