@@ -1,5 +1,5 @@
 import Capabilities from '../Alexa/Capabilities';
-import { denormalize_0_100, normalize_0_100, closestFromList, rgbwToHex, rgbw2hal, hal2rgbw } from '../Helpers/Utils';
+import { denormalize_0_100, normalize_0_100, rgbwToHex, rgbw2hal, hal2rgbw } from '../Helpers/Utils';
 import AdapterProvider from '../Helpers/AdapterProvider';
 import AdjustableControl from './AdjustableControl';
 import type { Base as PropertiesBase, ControlStateInitObject } from '../Alexa/Properties/Base';
@@ -119,13 +119,17 @@ export default class RgbwSingle extends AdjustableControl {
         // extract Alexa delta value from event
         const delta = property.alexaDirectiveValue(event);
 
+        // the new value depends on the current one
+        await this.getOrRetrieveCurrentValue(property);
+
         // convert delta to iobroker value
         const value = property.value(delta);
 
         // set iobroker state
         await this.setState(property, value ?? 0);
 
-        return value as AlexaV3DirectiveValue;
+        // return value as expected by Alexa
+        return property.alexaValue(value);
     }
 
     protected composeInitObjectColor(): ControlStateInitObject {
@@ -215,51 +219,8 @@ export default class RgbwSingle extends AdjustableControl {
     }
 
     protected composeInitObjectColorTemperature(): ControlStateInitObject {
-        const map = this.statesMap;
-        const isMireds = this.states[map.temperature]?.common?.unit === 'mireds';
-
         return {
-            setState: this.states[map.temperature]!,
-            getState: this.states[map.temperature]!,
-            alexaSetter: function (
-                this: ColorTemperatureInKelvin,
-                alexaValue: AlexaV3DirectiveValue,
-            ): ioBroker.StateValue {
-                if (alexaValue === 1) {
-                    // increase directive
-                    const closest = closestFromList(
-                        (this.currentValue as number) || this.colorTemperatureTable[0],
-                        this.colorTemperatureTable,
-                    );
-                    let index = this.colorTemperatureTable.indexOf(closest) + 1;
-                    index = index >= this.colorTemperatureTable.length ? this.colorTemperatureTable.length - 1 : index;
-                    return this.colorTemperatureTable[index];
-                }
-                if (alexaValue === -1) {
-                    // decrease directive
-                    const closest = closestFromList(
-                        (this.currentValue as number) || this.colorTemperatureTable[0],
-                        this.colorTemperatureTable,
-                    );
-                    let index = this.colorTemperatureTable.indexOf(closest) - 1;
-                    index = index < 0 ? 0 : index;
-                    return this.colorTemperatureTable[index];
-                }
-
-                // Convert Kelvin to mireds
-                if (isMireds) {
-                    return Math.round(1000000 / (alexaValue as number));
-                }
-
-                return alexaValue as number;
-            },
-            alexaGetter: function (value: ioBroker.StateValue | undefined): AlexaV3DirectiveValue {
-                // Convert Mireds to Kelvin
-                if (isMireds) {
-                    return Math.round(1000000 / (value as number));
-                }
-                return value as number;
-            },
+            ...super.composeInitObjectColorTemperature(),
             percentage: true,
         };
     }

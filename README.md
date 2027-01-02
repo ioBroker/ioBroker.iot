@@ -430,6 +430,7 @@ setState('iot.0.app.message', JSON.stringify({
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@Apollon77) Revised all texts and the translations
+- (@GermanBluefox) Alexa: fixed the color temperature for lights with the unit `mired` and the commands "warmer" and "colder" (#1344)
 
 ### 7.3.0 (2027-01-01)
 - (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, only the master is connected to the cloud
